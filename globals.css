@@ -650,3 +650,24 @@ html[data-look="3"] .xmas.first .head{align-self:center}
 .door .gift{top:4px;right:5px;font-size:.8rem}
 .door.gold-door small{padding:0 4px;text-align:center;line-height:1.2}
 .xmas.first .actions .btn{white-space:nowrap}
+
+/* ===== FINAL COLOURS: red and gold everywhere (green only as a small Christmas accent) ===== */
+html[data-look="3"] .about{background:#fbf3df}
+html[data-look="3"] .why{background:linear-gradient(#fbf3df,#f4e3bd 60%,#fbf3df)}
+html[data-look="3"] .proof{background:#f7ebcf}
+html[data-look="3"] .worlds{background:linear-gradient(#fbf3df,#f3e1b8)}
+html[data-look="3"] .work{background:#fbf3df}
+html[data-look="3"] .trusted{background:radial-gradient(70% 90% at 50% 0%,#7a1228 0%,#4a0817 65%,#35050f 100%);color:#ffeccb}
+html[data-look="3"] .trusted .head h2{color:#fff4dc}
+html[data-look="3"] .trusted .head h2 .gold{color:var(--gold-l)}
+html[data-look="3"] .trusted .head>p{color:#f1d8be}
+html[data-look="3"] .trusted .no{color:var(--gold-l)}
+.garland .bauble{border:2px solid #f1dca0}
+.garland .bauble.red{background:radial-gradient(circle at 32% 26%,#e0455a,#a3182f 55%,#6b0f21);box-shadow:0 12px 22px -10px rgba(0,0,0,.65),inset 0 -8px 14px rgba(0,0,0,.25)}
+.garland .bauble.gold{background:radial-gradient(circle at 32% 26%,#fbeab4,#d9b45a 55%,#a8801f);box-shadow:0 12px 22px -10px rgba(0,0,0,.6),inset 0 -8px 14px rgba(90,60,0,.25)}
+.garland .bauble.green{background:radial-gradient(circle at 32% 26%,#4fa072,#1f6e4c 55%,#0f4a33);box-shadow:0 12px 22px -10px rgba(0,0,0,.6),inset 0 -8px 14px rgba(0,0,0,.25)}
+.garland .bauble .disc{width:70%;height:70%;border-radius:50%;background:#fffaf0;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(212,175,90,.7)}
+.garland .bauble .disc img{width:72%;height:72%;object-fit:contain}
+.garland .bauble .disc em{font:italic .78rem/1.1 var(--serif);color:#7a1228;padding:0 4px;text-align:center}
+.garland::before{background:linear-gradient(90deg,transparent,#c9a24c 8%,#f4e0a2 50%,#c9a24c 92%,transparent)}
+.garland .cord{background:linear-gradient(#f1dca0,#c9a24c)}
