@@ -757,3 +757,14 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .strand:hover .orn{transform:scale(1.12) rotate(4deg)}
 @media(max-width:700px){.hang .orn{--d:calc((100vw - 64px)/4.3)}.rail{gap:6px;margin-bottom:18px}.strand .string{height:calc(var(--l)*.6)}}
 @media(prefers-reduced-motion:reduce){.strand,.rail::after{animation:none}}
+
+/* Logos fill the whole bauble; only a thin coloured rim shows (red, gold, green, wine, cream) */
+.orn.green{background:radial-gradient(circle at 30% 24%,#6fd09a 0,#2b8a60 34%,#1a6a47 64%,#0f4430)}
+.hang .orn{--d:112px}
+.hang .orn .disc{width:86%;box-shadow:inset 0 0 0 1.5px rgba(212,175,90,.8)}
+.hang .orn .disc img{width:94%;height:94%}
+.hang .orn .disc em{font-size:.95rem;line-height:1.05;font-weight:600;color:#7a1228;padding:0 6px}
+.trusted .head h2 em{background:linear-gradient(90deg,#b8891f,#d4283f,#1f6e4c,#b8891f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 7s linear infinite}
+@keyframes hue{to{background-position:300% 0}}
+@media(max-width:700px){.hang .orn{--d:calc((100vw - 56px)/4.1)}.hang .orn .disc em{font-size:.62rem;padding:0 3px}}
+@media(prefers-reduced-motion:reduce){.trusted .head h2 em{animation:none}}

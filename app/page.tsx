@@ -283,7 +283,7 @@ function BrandHang({ items }: { items: [string, string | null][] }) {
   }, []);
   const rails: [string, string | null][][] = [];
   for (let i = 0; i < items.length; i += per) rails.push(items.slice(i, i + per));
-  const colors = ["red", "gold", "cream", "wine", "gold", "red", "cream"];
+  const colors = ["red", "gold", "green", "wine", "gold", "red", "green", "cream"];
   const drops = [18, 52, 30, 64, 24, 46];
   let k = 0;
   return (
