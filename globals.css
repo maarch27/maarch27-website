@@ -745,3 +745,15 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .tree-body{top:50px;bottom:50px;clip-path:polygon(50% 0,80% 38%,66% 38%,91% 68%,77% 68%,100% 100%,0 100%,23% 68%,9% 68%,34% 38%,20% 38%)}
 .orn .disc em{font-size:.44rem;line-height:1;padding:0;overflow-wrap:normal;white-space:normal;letter-spacing:-.01em}
 }
+
+/* ===== Brands hanging from pine garlands ===== */
+.hang{max-width:1100px;margin:34px auto 0}
+.rail{position:relative;display:flex;justify-content:center;gap:10px;padding-top:30px;margin-bottom:26px}
+.rail::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;border-radius:30px;background:radial-gradient(circle at 12px 8px,#d4283f 0 3.5px,transparent 4px) 0 0/46px 26px,radial-gradient(circle at 34px 18px,#f1c84a 0 3px,transparent 3.5px) 0 0/46px 26px,repeating-linear-gradient(100deg,#1f6e4c 0 14px,#2b8a60 14px 24px,#134a33 24px 36px);box-shadow:0 6px 12px -6px rgba(20,50,20,.5)}
+.rail::after{content:"";position:absolute;left:14px;right:14px;top:22px;height:8px;background:radial-gradient(circle,#ffd96b 0 2.5px,transparent 3px) 0 0/34px 8px;filter:drop-shadow(0 0 5px #ffcf4a);animation:twinkle 2.4s ease-in-out infinite alternate}
+.strand{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway 5.5s ease-in-out infinite;animation-delay:var(--sw,0s)}
+.strand .string{width:1.5px;height:var(--l);background:linear-gradient(#d4af5a,#f6dca0)}
+.hang .orn{animation:none;box-shadow:0 12px 18px -8px rgba(20,30,10,.55);transition:transform .35s}
+.strand:hover .orn{transform:scale(1.12) rotate(4deg)}
+@media(max-width:700px){.hang .orn{--d:calc((100vw - 64px)/4.3)}.rail{gap:6px;margin-bottom:18px}.strand .string{height:calc(var(--l)*.6)}}
+@media(prefers-reduced-motion:reduce){.strand,.rail::after{animation:none}}
