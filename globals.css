@@ -558,3 +558,14 @@ html[data-look="3"] .bk-side{background:linear-gradient(170deg,#3a0a15,#12050a)}
 html[data-look="3"] .bk-alt a{color:var(--gold-l)}
 html[data-look="3"] .contact,html[data-look="3"] .foot{background:#0b0305}
 html[data-look="3"] .pattern{opacity:.35}
+
+/* ---- Mixed rhythm: the three looks work together (cherry + ivory + red) ---- */
+.spk{position:fixed;z-index:9999;pointer-events:none;color:#d4af5a;font-size:14px;transform:translate(-50%,-50%);animation:spk .9s ease-out forwards;text-shadow:0 0 8px rgba(212,175,90,.8)}
+@keyframes spk{to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + 34px)) scale(.3) rotate(120deg)}}
+html[data-look="3"] .services{background:radial-gradient(50% 60% at 90% 0%,rgba(255,200,110,.18),transparent 60%),linear-gradient(#8a1228,#5a0c1b);color:#ffeccb}
+html[data-look="3"] .services h2,html[data-look="3"] .services h3,html[data-look="3"] .services .n{color:#ffeccb}
+html[data-look="3"] .services .head>p,html[data-look="3"] .services li p{color:#f0d9b0}
+html[data-look="3"] .services .no,html[data-look="3"] .services small,html[data-look="3"] .services li a{color:var(--gold-l)}
+html[data-look="3"] .services>ul,html[data-look="3"] .services>ul>li{border-color:rgba(212,175,90,.55)}
+html[data-look="3"] .trusted{background:linear-gradient(#fbf3e4,#f3e4c6)}
+html[data-look="3"] .why{background:linear-gradient(#fffaf0,#f7ead0 60%,#fffaf0)}

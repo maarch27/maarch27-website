@@ -249,6 +249,31 @@ function Shapes() {
 /* ---------------------------------------------------------------------
    CHRISTMAS DECOR: falling golden snow + a string of lights under the header
    --------------------------------------------------------------------- */
+/* Golden sparkles that follow the cursor (desktop only, light touch) */
+function Sparkles() {
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia("(hover:hover)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let last = 0;
+    const move = (e: MouseEvent) => {
+      const now = Date.now();
+      if (now - last < 70) return;
+      last = now;
+      const s = document.createElement("span");
+      s.className = "spk";
+      s.textContent = Math.random() > 0.5 ? "✦" : "·";
+      s.style.left = e.clientX + "px";
+      s.style.top = e.clientY + "px";
+      s.style.setProperty("--dx", (Math.random() * 30 - 15) + "px");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 900);
+    };
+    window.addEventListener("mousemove", move);
+    return () => window.removeEventListener("mousemove", move);
+  }, []);
+  return null;
+}
+
 function Snow() {
   const [flakes, setFlakes] = useState<{ l: number; s: number; d: number; t: number; o: number; x: number }[]>([]);
   useEffect(() => {
@@ -549,6 +574,7 @@ export default function Home() {
       <Shapes />
       <div className="pattern" aria-hidden="true" />
       <div className="glitter" aria-hidden="true" />
+      <Sparkles />
       <Snow />
       <header className="top">
         <a href="#home" className="logo">Maarch<span className="gold sub">27</span></a>
