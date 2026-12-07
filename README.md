@@ -41,5 +41,13 @@ FormSubmit emails an "Activate Form" button to that address: click it once.
 - Default: FormSubmit. After the first test message, open the "Activate form" email in Gmail (check Spam) and click it once.
 - Recommended, no activation: get a free key at https://web3forms.com (enter your email, the key arrives by mail), then in Vercel > Project > Settings > Environment Variables add `NEXT_PUBLIC_WEB3FORMS_KEY` = your key, and Redeploy.
 
-## Calendar
-In `app/page.tsx`, function `Availability`: `HOURS` = call times (12:00 to 16:00 France time), 3 to 4 days are booked at random, 2 to 3 times per open day.
+## Christmas look
+All Christmas styling is one block in `globals.css` ("CHRISTMAS 2026"). Delete that block, the `<Snow />`, `<Lights />` and `glitter` lines in `app/page.tsx` to go back to the ivory look.
+Posts tagged `xmas: true` in the `reels` list appear in "The Christmas edit" and the Christmas tab.
+
+## Booking and paid calls
+In `app/page.tsx`, above `function Booking`: `CALL_PRICE`, `CALL_HOURS` (14, 15, 16 = 2pm to 4pm France time), `CALL_DAYS` (Tue, Wed, Thu), `NOTICE_HOURS` (24) and `PAY_LINK`.
+Paste a Stripe or PayPal payment link into `PAY_LINK` and visitors see a "Pay to confirm" button after sending a request. The booked days are only for the look, you confirm each call yourself once paid. Christmas break 24 Dec to 1 Jan is `isBreak`.
+
+## Inquiry form
+Sends to your Gmail through Web3Forms (key in `W3F_KEY`, no activation email needed).

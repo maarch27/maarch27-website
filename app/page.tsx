@@ -30,8 +30,8 @@ const ABOUT = ["facial-gua-sha.jpg", "glasses-selfie.jpg", "autumn-bench.jpg", "
 // Every photo is used in exactly one place on the site, so nothing repeats.
 // Pick a world (per category) takes the photos below.
 // Everything else in public/image (including any photo you add later) goes to "My creative work".
-type Cat = "Beauty" | "Fashion" | "Tech" | "Lifestyle" | "Travel";
-const cats: Cat[] = ["Beauty", "Fashion", "Tech", "Lifestyle"];
+type Cat = "Christmas" | "Beauty" | "Fashion" | "Tech" | "Lifestyle" | "Travel";
+const cats: Cat[] = ["Christmas", "Beauty", "Fashion", "Tech", "Lifestyle"];
 const KNOWN = ["IMG_1434.JPG","IMG_1701.JPG","IMG_2092.JPG","IMG_2319.jpg","IMG_4554.JPG","IMG_4560.JPG","IMG_4562.JPG","IMG_4616.JPG","IMG_4816.JPG","IMG_4830.JPG","IMG_5214.jpg","IMG_5216.JPG","IMG_6559.JPG","IMG_6704.jpg","IMG_8716.jpg","Tezza-8005.JPG","armani-gallery.jpg","armani-violins.jpg","autumn-bench-wide.jpg","autumn-bench.jpg","bowling-polka.jpg","exmiloo-brow.jpg","facial-gua-sha.jpg","filming-setup.jpg","glasses-selfie.jpg","camera-pool.jpg","swimwear-edit.jpg","tripod-bags.jpg","watch-hand.jpg","shoes-italo.jpg","cerave.jpg","camera-orange.jpg","dossier-lying.jpg","dossier-flatlay.jpg","mirror-room.jpg","travel-grid.jpg","clarins.jpg","green-mask.jpg","mask-blue-towel.jpg","paris-bag-1.jpg","paris-bag-2.jpg","paris-bag-3.jpg","paris-bag-4.jpg","street-brown.jpg"];
 // Photos placed on purpose in other sections (so they are NOT repeated in My creative work)
 const ME_PHOTO = "IMG_5216.JPG";
@@ -42,32 +42,54 @@ const USED = new Set<string>([HERO, ...HERO4, ...ABOUT, ME_PHOTO, ...WHYNOT, ...
 // My creative work: every other photo, each shown once. This order mixes tall and wide shots.
 const GALLERY_FIRST = ["IMG_4616.JPG", "swimwear-edit.jpg", "armani-violins.jpg", "travel-grid.jpg", "IMG_1701.JPG", "bowling-polka.jpg", "dossier-flatlay.jpg", "IMG_4554.JPG", "camera-pool.jpg", "IMG_5214.jpg", "IMG_4830.JPG", "green-mask.jpg"];
 
-type Reel = { id: string; type?: "p"; title: string; cat: Cat; tag?: string };
+type Reel = { id: string; type?: "p"; title: string; cat: Cat; tag?: string; xmas?: true };
 const reels: Reel[] = [
+  // Beauty
+  { id: "DfOxsGrxWi8", title: "Advent calendar sneak peek", cat: "Beauty", tag: "Christmas", xmas: true },
+  { id: "DgnhnTNoZsf", title: "Finale awards beauty box", cat: "Beauty", tag: "Christmas", xmas: true },
+  { id: "DfgtczyBCYS", title: "Travel-size perfumes to gift", cat: "Beauty", tag: "Gift idea", xmas: true },
+  { id: "DfIYRToxnmo", title: "Black Friday K-beauty haul", cat: "Beauty", tag: "Black Friday", xmas: true },
+  { id: "DgY1STuBcb6", title: "3 steps to glowy skin", cat: "Beauty", tag: "Skincare" },
   { id: "Dc1Z3PEx-yz", title: "Skin glow with Anua", cat: "Beauty" },
   { id: "DcctOHOoE_w", title: "Pixel Pure skincare", cat: "Beauty" },
   { id: "DV_nhb5CP56", title: "Beauty favourites", cat: "Beauty" },
   { id: "DSGG3RtCFDl", title: "Beauty favourites", cat: "Beauty" },
   { id: "DVeUDLMCDY-", title: "Hair care ritual", cat: "Beauty" },
   { id: "DUnxGS0iN5e", title: "Hair care ritual", cat: "Beauty" },
+  // Fashion
+  { id: "Dgig62IhGDW", title: "Christmas sparkle jewelry", cat: "Fashion", tag: "Christmas", xmas: true },
+  { id: "DfVJAImEc7a", type: "p", title: "Fall boots, styled", cat: "Fashion", tag: "Styling" },
+  { id: "DfT0WYBkc2u", type: "p", title: "5 outfit styling tips", cat: "Fashion", tag: "Styling" },
   { id: "Daiay-VImXK", title: "Bracelet & necklace", cat: "Fashion", tag: "Accessories" },
   { id: "DeHstaVIgYr", title: "Pop-up bag", cat: "Fashion", tag: "Bags" },
-  { id: "DeBBztMI6Rl", title: "Fashion week", cat: "Fashion" },
   { id: "Ddhn4UKiGif", type: "p", title: "Mercedes-Benz event style", cat: "Fashion" },
   { id: "DWGtfNoCJoY", title: "Fashion style", cat: "Fashion" },
   { id: "DKZhEQaBwW3", title: "Sunglasses", cat: "Fashion", tag: "Accessories" },
+  { id: "DfiHDJIR4Jn", title: "Squat proof shorts", cat: "Fashion", tag: "Activewear" },
+  // Tech
   { id: "DeRvV7tIweA", title: "Camera battery charger & SSD", cat: "Tech", tag: "Gadget" },
   { id: "DcubwVaIhYI", title: "Tech speaker", cat: "Tech", tag: "Audio" },
   { id: "DR2Q5m7iCjb", title: "Calorie counter app", cat: "Tech", tag: "App" },
   { id: "DX99Dl8xH5_", title: "Stress watch app", cat: "Tech", tag: "App" },
   { id: "DYvL3gFodut", title: "AirPods case accessories", cat: "Tech", tag: "Accessories" },
   { id: "Db6Rv8fRZaU", title: "iPhone case & light holder", cat: "Tech", tag: "Accessories" },
-  { id: "DbYs4y6I9uN", title: "Fragment Dossier", cat: "Lifestyle" },
-    { id: "DWpYfPuiNXh", title: "Vlog", cat: "Lifestyle" },
   { id: "DbBi7iToEXY", title: "Couple bracelet", cat: "Tech", tag: "Smart bracelet" },
+  // Lifestyle
+  { id: "DgGL94Zkb5t", type: "p", title: "Advent calendars & glow", cat: "Lifestyle", tag: "Christmas", xmas: true },
+  { id: "DfX2-dQh4ya", title: "Christmas shopping season", cat: "Lifestyle", tag: "Christmas", xmas: true },
+  { id: "DgRxgmvkWcM", type: "p", title: "Paris outfit & photo spots", cat: "Lifestyle", tag: "Paris" },
+  { id: "DeUOzv0oyM7", title: "Paris pop-up guide", cat: "Lifestyle", tag: "Events" },
+  { id: "Df5EQvhIBhQ", title: "Bestie dates in Paris", cat: "Lifestyle", tag: "Paris" },
+  { id: "DeSGnKCxolu", title: "Paris girl math", cat: "Lifestyle", tag: "Paris" },
+  { id: "DeP2XPHRwGj", title: "Mercedes-Benz event diaries", cat: "Lifestyle", tag: "Creator life" },
+  { id: "DfFhgq8RoP4", title: "Behind the scenes of a creator day", cat: "Lifestyle", tag: "Creator life" },
+  { id: "DeBBztMI6Rl", title: "My story", cat: "Lifestyle", tag: "Creator life" },
+  { id: "DbYs4y6I9uN", title: "Fragment Dossier", cat: "Lifestyle" },
+  { id: "DWpYfPuiNXh", title: "Vlog", cat: "Lifestyle" },
 ];
 // Cover photos for reels (real Instagram covers in public/reels/<id>.jpg win when present)
 const coverPool: Record<Cat, string[]> = {
+  Christmas: ["IMG_4562.JPG"],
   Beauty: ["IMG_4562.JPG", "mask-blue-towel.jpg", "IMG_6559.JPG", "armani-gallery.jpg", "glasses-selfie.jpg", "IMG_4560.JPG"],
   Fashion: ["autumn-bench-wide.jpg", "IMG_5216.JPG", "glasses-selfie.jpg", "IMG_4560.JPG", "armani-gallery.jpg", "IMG_4562.JPG"],
   Tech: ["filming-setup.jpg", "IMG_6704.jpg", "IMG_4830.JPG", "IMG_1434.JPG", "armani-gallery.jpg", "IMG_4554.JPG"],
@@ -87,6 +109,7 @@ const reelCover: Record<string, string> = { "Dc1Z3PEx-yz": "IMG_1701.JPG", "DV_n
 const igUrl = (r: { id: string; type?: "p" }) => `https://www.instagram.com/${r.type === "p" ? "p" : "reel"}/${r.id}/`;
 
 const palettes: Record<Cat, { note: string; c: [string, string, string, string] }> = {
+  Christmas: { note: "cranberry, pine and gold, the holiday edit", c: ["#e9d3a0", "#b3202f", "#6e1224", "#1f4d38"] },
   Beauty: { note: "soft skin tones, rose and clean light", c: ["#f4cfd0", "#c98a8f", "#8d4658", "#f6ede1"] },
   Fashion: { note: "deep tones, gold detail, high contrast", c: ["#d8bd8f", "#6d4a2a", "#3a1217", "#f6ede1"] },
   Tech: { note: "apps, smart bracelets, audio and everyday gadgets", c: ["#d5dbe0", "#8793a1", "#3f4856", "#f4efe6"] },
@@ -163,7 +186,7 @@ const projectTypes = ["UGC video", "Reel or carousel", "Product demo or unboxing
 /* Sends the inquiry straight to the inbox.
    1) If NEXT_PUBLIC_WEB3FORMS_KEY is set (Vercel > Settings > Environment Variables), it uses Web3Forms: no activation email needed.
    2) Otherwise it uses FormSubmit, which needs ONE click on its "Activate form" email after the first test message. */
-const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const W3F_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "5fd584e8-b8e0-4500-8acc-31be9e47547a"; // public key, safe to keep in the page
 async function sendInquiry(fields: Record<string, string>, subject: string) {
   const useW3F = !!W3F_KEY;
   const r = await fetch(useW3F ? "https://api.web3forms.com/submit" : `https://formsubmit.co/ajax/${email}`, {
@@ -223,41 +246,179 @@ function Shapes() {
   );
 }
 
-/* Calendar: next 14 days, 3-4 days "booked" at random (the same for every visitor on a given day),
-   and 2-3 call slots per open day between 12:00 and 16:00 France time. */
-const HOURS = ["12:00", "13:00", "14:00", "15:00", "16:00"];
-function hashOf(str: string) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-type Day = { w: string; d: string; full: string; booked: boolean; slots: string[] };
-function Availability({ onPick }: { onPick: (when: string) => void }) {
-  const [days, setDays] = useState<Day[]>([]);
-  const [open, setOpen] = useState<number | null>(null);
+/* ---------------------------------------------------------------------
+   CHRISTMAS DECOR: falling golden snow + a string of lights under the header
+   --------------------------------------------------------------------- */
+function Snow() {
+  const [flakes, setFlakes] = useState<{ l: number; s: number; d: number; t: number; o: number; x: number }[]>([]);
   useEffect(() => {
-    const list = Array.from({ length: 14 }, (_, i) => {
-      const x = new Date(); x.setDate(x.getDate() + i + 1);
-      const key = x.toISOString().slice(0, 10);
-      const h = hashOf(key);
-      const slots = HOURS.map((t) => ({ t, k: hashOf(key + t) })).sort((p, q) => p.k - q.k).slice(0, 2 + (h % 2)).map((o) => o.t).sort();
-      return { key, h, w: x.toLocaleDateString("en-GB", { weekday: "short" }), d: x.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), full: x.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }), slots };
-    });
-    const nBooked = 3 + (hashOf(list[0].key) % 2);
-    const bookedKeys = new Set([...list].sort((p, q) => hashOf("b" + p.key) - hashOf("b" + q.key)).slice(0, nBooked).map((o) => o.key));
-    setDays(list.map((o) => ({ w: o.w, d: o.d, full: o.full, booked: bookedKeys.has(o.key), slots: o.slots })));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const n = window.innerWidth < 700 ? 18 : 34;
+    setFlakes(Array.from({ length: n }, () => ({ l: Math.random() * 100, s: 3 + Math.random() * 5, d: 11 + Math.random() * 14, t: -Math.random() * 20, o: 0.45 + Math.random() * 0.45, x: (Math.random() - 0.5) * 80 })));
   }, []);
-  const day = open !== null ? days[open] : null;
+  return <div className="snow" aria-hidden="true">{flakes.map((f, i) => <i key={i} style={{ left: `${f.l}%`, width: f.s, height: f.s, opacity: f.o, animationDuration: `${f.d}s`, animationDelay: `${f.t}s`, ["--x" as string]: `${f.x}px` }} />)}</div>;
+}
+function Lights() {
+  return <div className="lights" aria-hidden="true">{Array.from({ length: 30 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 7) * 0.35}s` }} />)}</div>;
+}
+
+/* ---------------------------------------------------------------------
+   BOOKING (change these few lines to change the rules)
+   --------------------------------------------------------------------- */
+const CALL_PRICE = "€100";                 // price of one 1-hour call
+const CALL_HOURS = [14, 15, 16];           // call start times, France time (add 18, 19 later if you like)
+const CALL_DAYS = [2, 3, 4];               // Tuesday, Wednesday, Thursday (0 = Sunday ... 6 = Saturday)
+const NOTICE_HOURS = 24;                   // calls must be booked at least 24 hours ahead
+const PAY_LINK = "";                       // paste your Stripe or PayPal payment link here (https://...)
+const MONTHS_AHEAD = 2;                    // how many months forward people can browse
+const callTopics = ["Brand collaboration", "UGC strategy for my brand", "Content operations and workflow", "Something else"];
+const includes = ["One hour, one to one, by video call", "Your goals, product and timeline reviewed", "Concept ideas and a clear next step", "A short summary sent to you by email"];
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const WEEK_HEAD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+function hashOf(str: string) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const pad = (n: number) => String(n).padStart(2, "0");
+/* "now" in France, as plain numbers */
+function parisNow() {
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+  const g = (t: string) => Number(p.find((x) => x.type === t)?.value);
+  return new Date(g("year"), g("month") - 1, g("day"), g("hour") % 24, g("minute"));
+}
+/* Christmas break: 24 December to 1 January */
+const isBreak = (m: number, d: number) => (m === 11 && d >= 24) || (m === 0 && d <= 1);
+/* Which call times already look taken on a day (the same for every visitor).
+   In some weeks one of Tue/Wed/Thu is fully booked, in others two; other days have 0 to 2 times taken. */
+function takenHours(y: number, m: number, d: number) {
+  const dt = new Date(y, m, d), dow = dt.getDay();
+  const week = Math.floor(dt.getTime() / 604800000);
+  if (hashOf("wk" + week + "a") % 3 === 0 && dow === CALL_DAYS[hashOf("wk" + week) % CALL_DAYS.length]) return CALL_HOURS;
+  if (hashOf("wk" + week + "b") % 2 === 0 && dow === CALL_DAYS[(hashOf("wk" + week) + 1) % CALL_DAYS.length]) return CALL_HOURS;
+  const k = `${y}-${pad(m + 1)}-${pad(d)}`;
+  return [...CALL_HOURS].sort((p, q) => hashOf(k + p) - hashOf(k + q)).slice(0, hashOf(k) % 3);
+}
+/* a calendar file the visitor can add to their own calendar (Paris time) */
+function icsHref(y: number, m: number, d: number, h: number) {
+  const s = `${y}${pad(m + 1)}${pad(d)}T${pad(h)}0000`, e = `${y}${pad(m + 1)}${pad(d)}T${pad(h + 1)}0000`;
+  const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Maarch27//Booking//EN", "BEGIN:VEVENT", `UID:${s}@maarch27`, "DTSTAMP:20260101T000000Z", `DTSTART;TZID=Europe/Paris:${s}`, `DTEND;TZID=Europe/Paris:${e}`, "SUMMARY:Call with Mariam (Maarch27)", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  return "data:text/calendar;charset=utf8," + encodeURIComponent(body);
+}
+
+function Booking() {
+  const [now, setNow] = useState<Date | null>(null);
+  const [off, setOff] = useState(0);
+  const [pick, setPick] = useState<{ y: number; m: number; d: number } | null>(null);
+  const [hour, setHour] = useState<number | null>(null);
+  const [f, setF] = useState({ name: "", email: "", brand: "", topic: callTopics[0], notes: "" });
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errMsg, setErrMsg] = useState("");
+  const [done, setDone] = useState<null | { label: string; ics: string }>(null);
+  useEffect(() => { setNow(parisNow()); }, []);
+  if (!now) return <div className="bk" aria-label="Booking calendar" />;
+
+  const view = new Date(now.getFullYear(), now.getMonth() + off, 1);
+  const y = view.getFullYear(), m = view.getMonth();
+  const lead = (view.getDay() + 6) % 7;                       // Monday first
+  const dim = new Date(y, m + 1, 0).getDate();
+  const earliest = now.getTime() + NOTICE_HOURS * 3600000;
+  const freeHours = (yy: number, mm: number, d: number) =>
+    CALL_DAYS.includes(new Date(yy, mm, d).getDay()) && !isBreak(mm, d)
+      ? CALL_HOURS.filter((h) => !takenHours(yy, mm, d).includes(h) && new Date(yy, mm, d, h).getTime() >= earliest)
+      : [];
+  const dayName = (yy: number, mm: number, d: number) => new Date(yy, mm, d).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  const label = pick && hour !== null ? `${dayName(pick.y, pick.m, pick.d)}, ${hour}:00 to ${hour + 1}:00 (France time)` : "";
+  const step = pick === null ? 1 : hour === null ? 2 : 3;
+  const go = (n: number) => { setOff(n); setPick(null); setHour(null); setStatus("idle"); setDone(null); };
+
+  const submit = async (e: React.SyntheticEvent) => {
+    e.preventDefault();
+    if (status === "sending" || !pick || hour === null) return;
+    setStatus("sending");
+    try {
+      await sendInquiry(
+        { Name: f.name, email: f.email, "Brand / company": f.brand, "Call topic": f.topic, "Booking": `CALL ${label}, ${CALL_PRICE}, awaiting payment`, "Notes": f.notes || "None" },
+        `BOOKING REQUEST: ${dayName(pick.y, pick.m, pick.d)} ${hour}:00 (France time)`,
+      );
+      setDone({ label, ics: icsHref(pick.y, pick.m, pick.d, hour) });
+      setStatus("sent");
+      setF({ name: "", email: "", brand: "", topic: callTopics[0], notes: "" });
+      setPick(null); setHour(null);
+    } catch (err) {
+      setErrMsg(err instanceof Error ? err.message : "");
+      setStatus("error");
+    }
+  };
+
   return (
-    <>
-      <div className="avail" aria-label="Availability">
-        {days.map((x, i) => x.booked
-          ? <div className="slot booked" key={x.full} aria-label={`${x.full}, booked`}><span>{x.w}</span><b>{x.d}</b><i>Booked</i></div>
-          : <button type="button" className={`slot open${open === i ? " on" : ""}`} key={x.full} onClick={() => setOpen(i)} aria-label={`Choose a time on ${x.full}`}><span>{x.w}</span><b>{x.d}</b><i>{x.slots.length} times</i></button>)}
-      </div>
-      {day && (
-        <div className="times" role="group" aria-label={`Times on ${day.full}`}>
-          <p>{day.full} · call times in <b>France time</b></p>
-          <div>{day.slots.map((t) => <button type="button" key={t} onClick={() => onPick(`${day.full}, ${t} (France time)`)}>{t}</button>)}</div>
+    <div className="bk rv">
+      <div className="bk-cal">
+        <div className="bk-head">
+          <button type="button" onClick={() => go(off - 1)} disabled={off === 0} aria-label="Previous month">‹</button>
+          <h3>{MONTH_NAMES[m]} <span className="gold">{y}</span></h3>
+          <button type="button" onClick={() => go(off + 1)} disabled={off >= MONTHS_AHEAD} aria-label="Next month">›</button>
         </div>
-      )}
-    </>
+        <div className="bk-grid" role="grid">
+          {WEEK_HEAD.map((w) => <span className="bk-w" key={w}>{w}</span>)}
+          {Array.from({ length: lead }, (_, i) => <span key={"e" + i} />)}
+          {Array.from({ length: dim }, (_, i) => {
+            const d = i + 1;
+            const past = new Date(y, m, d, 23).getTime() < now.getTime();
+            const callDay = CALL_DAYS.includes(new Date(y, m, d).getDay());
+            const brk = isBreak(m, d) && !past;
+            const free = past ? [] : freeHours(y, m, d);
+            const allTaken = callDay && !past && !brk && takenHours(y, m, d).length === CALL_HOURS.length;
+            const today = off === 0 && d === now.getDate();
+            const sel = pick && pick.y === y && pick.m === m && pick.d === d;
+            if (free.length) return <button type="button" key={d} className={`bk-d open${sel ? " on" : ""}`} onClick={() => { setPick({ y, m, d }); setHour(null); setStatus("idle"); setDone(null); }} aria-label={`Choose a time on ${dayName(y, m, d)}`}><b>{d}</b><i>{free.length} {free.length === 1 ? "time" : "times"}</i></button>;
+            return <div key={d} className={`bk-d ${brk ? "brk" : allTaken || (callDay && !past) ? "booked" : "off"}${today ? " today" : ""}`} aria-label={`${dayName(y, m, d)}, not available`}><b>{d}</b><i>{brk ? "❄" : allTaken ? "Booked" : callDay && !past ? "Full" : ""}</i></div>;
+          })}
+        </div>
+        <ul className="bk-legend"><li><i className="lg open" />Open</li><li><i className="lg booked" />Booked</li><li><i className="lg off" />Not available</li></ul>
+        <p className="bk-note">Calls on Tuesday, Wednesday and Thursday, {CALL_HOURS[0]}:00 to {CALL_HOURS[CALL_HOURS.length - 1] + 1}:00 France time. Book at least 24 hours ahead. Closed 24 December to 1 January.</p>
+      </div>
+
+      <aside className="bk-side" aria-live="polite">
+        <ol className="bk-steps">
+          {["Day", "Time", "Details"].map((t, i) => <li key={t} className={step === i + 1 ? "now" : step > i + 1 || done ? "ok" : ""}><b>{i + 1}</b>{t}</li>)}
+        </ol>
+
+        {done ? (
+          <div className="bk-done">
+            <p className="bk-star" aria-hidden="true">✦</p>
+            <h3>Request received</h3>
+            <p>{done.label}</p>
+            <p className="bk-small">{PAY_LINK ? `Pay ${CALL_PRICE} to confirm your spot. I will send you the call link by email after payment.` : `I will email you the payment link (${CALL_PRICE}) to confirm your spot, then the call link.`}</p>
+            {PAY_LINK && <a className="btn gold-btn" href={PAY_LINK} target="_blank" rel="noreferrer">Pay {CALL_PRICE} to confirm ↗</a>}
+            <a className="bk-ics" href={done.ics} download="call-with-mariam.ics">Add to my calendar</a>
+          </div>
+        ) : step === 1 ? (
+          <div className="bk-intro">
+            <p className="bk-price"><b className="gold">{CALL_PRICE}</b><span>per 1 hour call</span></p>
+            <ul>{includes.map((x) => <li key={x}>{x}</li>)}</ul>
+            <p className="bk-small">Choose a day on the calendar to see the times.</p>
+          </div>
+        ) : step === 2 && pick ? (
+          <div className="bk-times">
+            <h3>{dayName(pick.y, pick.m, pick.d)}</h3>
+            <p className="bk-small">Pick a time, France time. Each call is one hour.</p>
+            <div>{freeHours(pick.y, pick.m, pick.d).map((h) => <button type="button" key={h} onClick={() => setHour(h)}>{h}:00</button>)}</div>
+          </div>
+        ) : (
+          <form className="bk-form" onSubmit={submit}>
+            <p className="bk-sel"><span>Your call</span>{label}<b>{CALL_PRICE}</b><button type="button" onClick={() => setHour(null)}>Change time</button></p>
+            <label>Your name<input required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoComplete="name" /></label>
+            <label>Email<input required type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoComplete="email" /></label>
+            <label>Brand or company<input required value={f.brand} onChange={(e) => setF({ ...f, brand: e.target.value })} autoComplete="organization" /></label>
+            <label>What is the call about?<select value={f.topic} onChange={(e) => setF({ ...f, topic: e.target.value })}>{callTopics.map((t) => <option key={t}>{t}</option>)}</select></label>
+            <label>Anything I should know?<textarea rows={3} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} placeholder="Product, goal, launch date…" /></label>
+            <button className="btn gold-btn" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : `Request this call · ${CALL_PRICE}`}</button>
+            <p className="bk-small">You pay after I confirm. Nothing is charged on this page.</p>
+            {status === "error" && (
+              <p className="bk-err" role="alert">Sorry, it didn’t go through{errMsg ? ` (${errMsg})` : ""}. Please email me at <a href={`mailto:${email}?subject=${encodeURIComponent("Call request: " + label)}`}>{email}</a>.</p>
+            )}
+          </form>
+        )}
+      </aside>
+    </div>
   );
 }
 
@@ -278,7 +439,7 @@ function ReelCover({ r }: { r: Reel }) {
    ===================================================================== */
 export default function Home() {
   const [files, setFiles] = useState<string[] | null>(null);
-  const [cat, setCat] = useState<Cat>("Beauty");
+  const [cat, setCat] = useState<Cat>("Christmas");
   const [lb, setLb] = useState<null | { items: string[]; i: number }>(null);
   const [reel, setReel] = useState<null | Reel>(null);
   const [bad, setBad] = useState<Record<string, true>>({});
@@ -363,7 +524,8 @@ export default function Home() {
   })();
   const openPhotos = (list: string[], name: string) => setLb({ items: list.map(P), i: Math.max(0, list.indexOf(name)) });
 
-  const world = reels.filter((r) => r.cat === cat);
+  const world = cat === "Christmas" ? reels.filter((r) => r.xmas) : reels.filter((r) => r.cat === cat);
+  const xmasReels = reels.filter((r) => r.xmas);
 
   const send = async (e: React.SyntheticEvent) => {
     e.preventDefault();
@@ -381,19 +543,17 @@ export default function Home() {
       setStatus("error");
     }
   };
-  const pickDay = (day: string) => {
-    setF((v) => ({ ...v, date: day }));
-    setStatus("idle");
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <main className="site">
       <Shapes />
+      <div className="glitter" aria-hidden="true" />
+      <Snow />
       <header className="top">
         <a href="#home" className="logo">Maarch<span className="gold sub">27</span></a>
-        <nav aria-label="Main"><a href="#about">About</a><a href="#why">Why me</a><a href="#worlds">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
-        <a className="pill" href="#book">Book me</a>
+        <nav aria-label="Main"><a href="#christmas">Christmas</a><a href="#about">About</a><a href="#why">Why me</a><a href="#worlds">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+        <a className="pill" href="#book">Book a call</a>
+        <Lights />
       </header>
 
       <div className="prog" aria-hidden="true" />
@@ -401,11 +561,12 @@ export default function Home() {
       <section className="hero" id="home">
         <div className="hero-copy">
           <p className="eyebrow">UGC creator · Booked worldwide</p>
+          <p className="xm-badge"><i aria-hidden="true">❄</i> Christmas 2026 <span>·</span> holiday campaigns open</p>
           <p className="avail"><i aria-hidden="true">✦</i> Limited monthly availability <span>·</span> A brand favorite</p>
           <h1><span className="spark s1">✦</span><span className="spark s2">✦</span>Mariam <em className="gold">Ch</em></h1>
           <span className="rot" aria-hidden="true"><span>Beauty</span><span>Fashion</span><span>Tech</span><span>Lifestyle</span><span>Accessories</span></span>
           <p className="lede">Films that make people stop, feel and buy. Made for 500+ brands, with a limited number of spots each month.</p>
-          <div className="actions"><a className="btn" href="#book">Work with me</a><a className="btn line" href="#worlds">See my work</a></div>
+          <div className="actions"><a className="btn" href="#book">Book a call</a><a className="btn line" href="#worlds">See my work</a></div>
         </div>
         <div className="hero-img"><Img src={P(HERO)} alt="Mariam, UGC creator" pos={HERO_POS} eager /></div>
         <div className="chip a"><b className="gold" data-count="153" data-suffix="K">153K</b><span>Instagram followers</span></div>
@@ -416,6 +577,17 @@ export default function Home() {
         <div className="row">{[...tickerA, ...tickerA].map((b, i) => <span key={i}>{b}</span>)}</div>
         <div className="row">{[...tickerB, ...tickerB].map((b, i) => <span key={i}>{b}</span>)}</div>
       </div>
+
+      {/* CHRISTMAS EDIT */}
+      <section className="xmas" id="christmas">
+        <div className="head rv"><div><p className="no">✦ Holiday 2026</p><h2>The Christmas <em className="gold">edit.</em></h2></div><p>Advent calendars, gift ideas, sparkle and winter skin: the holiday campaigns I made this season. Press play to watch them.</p></div>
+        <div className="mosaic xm-grid">
+          {xmasReels.map((r) => (
+            <button key={r.id} className="tile reel" onClick={() => setReel(r)} aria-label={`Play ${r.title}`}><ReelCover r={r} /><span className="play" aria-hidden="true">▶</span></button>
+          ))}
+        </div>
+        <div className="xm-cta rv"><p>Planning a Christmas or New Year launch? Holiday spots go quickly.</p><a className="btn gold-btn" href="#book">Book a holiday call</a></div>
+      </section>
 
       {/* ABOUT */}
       <section className="about" id="about">
@@ -569,8 +741,9 @@ export default function Home() {
       {/* BOOK */}
       <section className="book" id="book">
         <Float src="tripod-bags.jpg" side="l" shape={2} />
-        <div className="head rv"><div><p className="no">09 · Booking</p><h2>Work with <em className="gold">me.</em></h2></div><p>Pick a day and a time (12:00 to 16:00, France time) for a short call about your collaboration, then send me your request. I confirm by email.</p></div>
-        <Availability onPick={pickDay} />
+        <div className="head rv"><div><p className="no">09 · Booking</p><h2>Book a <em className="gold">call.</em></h2></div><p>One hour with me to plan your campaign, your UGC strategy or your content operations. Choose a day, send the request, and pay to lock in your time.</p></div>
+        <Booking />
+        <p className="bk-alt rv">Rather write first? <a href="#contact">Send me a brief</a>, it is free and I reply within 48 hours.</p>
       </section>
 
       {/* CONTACT */}
@@ -586,7 +759,7 @@ export default function Home() {
             <label>Email address<input required type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoComplete="email" /></label>
             <label>Brand or company<input required value={f.brand} onChange={(e) => setF({ ...f, brand: e.target.value })} autoComplete="organization" /></label>
             <label>Project type<select value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>{projectTypes.map((t) => <option key={t}>{t}</option>)}</select></label>
-            <label>Preferred date<input value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} placeholder="Pick a day and time in the calendar above" /></label>
+            <label>Preferred date<input value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} placeholder="Optional: when would you like to start?" /></label>
             <label>Project details<textarea required rows={5} value={f.details} onChange={(e) => setF({ ...f, details: e.target.value })} placeholder="Product, goal, timeline, usage rights…" /></label>
             <button className="btn gold-btn" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send enquiry"}</button>
             {status === "sent" && <p className="fmsg ok" role="status">Thank you! Your inquiry was sent. I reply within 48 hours.</p>}
