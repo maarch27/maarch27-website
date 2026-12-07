@@ -1,6 +1,9 @@
 name: Fetch reel covers
 on:
   workflow_dispatch:
+  push:
+    branches: [christmas-booking]
+    paths: ['.github/workflows/covers.yml']
 permissions:
   contents: write
 jobs:
