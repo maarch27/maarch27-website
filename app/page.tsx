@@ -272,33 +272,55 @@ function StickyCta() {
   return <a href="#book" className={`sticky-cta${show ? " on" : ""}`} aria-hidden={!show} tabIndex={show ? 0 : -1}><i aria-hidden="true">✦</i> Limited holiday spots <span>·</span> Book a call</a>;
 }
 
-/* Brands as ornaments on a layered fir: four tiers, each logo filling a coloured bauble, gifts at the base. */
-const TIERS = [[1, 2], [3, 4], [5, 5], [5, 5]];
+/* Brands as baubles on a drawn fir: soft green with a gold outline and gold garlands. Designed at 390px wide, scaled to fit. */
+const FIR_W = 390, FIR_D = 60, FIR_RH = 54, FIR_TOP = 70;
+const FIR_PLAN = [1, 2, 3, 4, 5, 5, 5, 3, 2];
+const FIR_H = FIR_TOP + FIR_PLAN.length * FIR_RH + 40;
+const firHalf = (y: number) => 26 + (FIR_W / 2 - 40) * Math.pow((y - FIR_TOP + 20) / (FIR_H - FIR_TOP - 30), 0.85);
 function BrandTree({ items }: { items: [string, string | null][] }) {
+  const [s, setS] = useState(1);
+  useEffect(() => {
+    const f = () => setS(Math.min(1.7, (window.innerWidth - 32) / FIR_W));
+    f(); window.addEventListener("resize", f);
+    return () => window.removeEventListener("resize", f);
+  }, []);
   const colors = ["red", "gold", "green", "wine", "gold", "red", "green", "cream"];
+  const cx = FIR_W / 2;
+  const layers = Array.from({ length: 5 }, (_, i) => {
+    const step = (FIR_H - FIR_TOP - 20) / 5;
+    const y0 = FIR_TOP - 30 + i * step * 0.88;
+    const y1 = Math.min(y0 + step * 1.45, FIR_H - 40);
+    const w1 = firHalf(y1) + 10;
+    let d = `M${cx},${y0} L${cx + w1},${y1} `;
+    for (let j = 0; j < 5; j++) {
+      const xa = cx + w1 - (2 * w1 * j) / 5, xb = cx + w1 - (2 * w1 * (j + 1)) / 5;
+      d += `Q${(xa + xb) / 2},${y1 + 16} ${xb},${y1} `;
+    }
+    return d + "Z";
+  });
   let k = 0;
   return (
-    <div className="hang xtree">
-      <span className="xt-star" aria-hidden="true">★</span>
-      {TIERS.map((rows, ti) => (
-        <div className={`tier t${ti}`} key={ti}>
-          {rows.map((n, ri) => (
-            <div className="tree-row" key={ri}>
-              {items.slice(k, k + n).map(([name, file]) => {
-                const i = k++;
-                return (
-                  <span key={name} className={`orn ball ${colors[(i * 3 + ti) % colors.length]}`} style={{ ["--sw" as string]: `${(i % 7) * -0.7}s` }} title={name}>
-                    <span className="cap" aria-hidden="true" />
-                    <span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span>
-                  </span>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      ))}
-      <span className="xt-trunk" aria-hidden="true" />
-      <div className="xt-gifts" aria-hidden="true"><i className="xg1" /><i className="xg2" /><i className="xg3" /><i className="xg4" /></div>
+    <div className="fir" style={{ height: (FIR_H + 90) * s }}>
+      <div className="fir-in" style={{ width: FIR_W, height: FIR_H + 90, transform: `scale(${s})` }}>
+        <svg width={FIR_W} height={FIR_H + 20} aria-hidden="true">
+          <defs><linearGradient id="firg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3aa874" stopOpacity=".55" /><stop offset="1" stopColor="#1f6e4c" stopOpacity=".7" /></linearGradient></defs>
+          {layers.map((d, i) => <path key={i} d={d} fill="url(#firg)" stroke="#c9a03a" strokeWidth="2" />)}
+          {Array.from({ length: 7 }, (_, i) => { const y = FIR_TOP + (i + 1) * 52, w = firHalf(y) - 6; return <path key={i} className="fir-gl" d={`M${cx - w},${y} Q${cx},${y + 34} ${cx + w},${y}`} fill="none" stroke="#f1d27a" strokeWidth="2.5" strokeDasharray="1 7" strokeLinecap="round" />; })}
+        </svg>
+        <span className="fir-star" aria-hidden="true">★</span>
+        {FIR_PLAN.map((n, ri) => items.slice(k, k + n).map(([name, file], j) => {
+          const i = k++;
+          const x = cx - (n * FIR_D + (n - 1) * 3) / 2 + j * (FIR_D + 3);
+          return (
+            <span key={name} className={`orn ball ${colors[(i * 3 + ri) % colors.length]}`} title={name} style={{ ["--d" as string]: `${FIR_D}px`, ["--sw" as string]: `${(i % 7) * -0.7}s`, left: x, top: FIR_TOP + ri * FIR_RH + 10 }}>
+              <span className="cap" aria-hidden="true" />
+              <span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span>
+            </span>
+          );
+        }))}
+        <span className="fir-trunk" aria-hidden="true" style={{ left: cx - 26, top: FIR_H - 30 }} />
+        <span className="fir-gifts" aria-hidden="true" style={{ top: FIR_H + 2 }}><i className="xg1" /><i className="xg2" /><i className="xg3" /><i className="xg4" /></span>
+      </div>
     </div>
   );
 }

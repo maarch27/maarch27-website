@@ -799,3 +799,25 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .xtree .xt-star{top:22px}
 .xt-trunk,.xt-gifts{position:relative}.xt-gifts{z-index:3}
 @media(max-width:700px){.xtree{padding:78px 14px 30px;border-radius:200px 200px 22px 22px}.xtree .xt-star{top:16px}}
+
+/* ===== Drawn fir: soft green, gold outline (final tree) ===== */
+.fir{position:relative;margin:30px auto 0;max-width:100%;display:flex;justify-content:center}
+.fir-in{position:relative;transform-origin:top center}
+.fir-in svg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 10px 12px rgba(40,90,60,.25))}
+.fir-in .orn{position:absolute;animation:sway 5.5s ease-in-out infinite;animation-delay:var(--sw,0s);transform-origin:top center;box-shadow:0 8px 12px -6px rgba(20,30,10,.5)}
+.fir-in .orn .disc{width:86%;box-shadow:inset 0 0 0 1.5px rgba(212,175,90,.8)}
+.fir-in .orn .disc img{width:94%;height:94%;object-fit:contain}
+.fir-in .orn .disc em{font:italic 600 .52rem/1.05 var(--serif);color:#7a1228;text-align:center;padding:0 2px}
+.fir-gl{animation:twinkle 2.4s ease-in-out infinite alternate}
+.fir-star{position:absolute;left:0;right:0;top:-8px;text-align:center;font-size:56px;line-height:1;color:#e8b93a;text-shadow:0 0 22px rgba(255,205,80,.95),0 0 50px rgba(255,205,80,.5);animation:starpulse2 2.6s ease-in-out infinite}
+@keyframes starpulse2{50%{transform:scale(1.1)}}
+.fir-trunk{position:absolute;width:52px;height:46px;background:linear-gradient(90deg,#6b3a1d,#8a5530,#6b3a1d);border-radius:3px;z-index:0}
+.fir-gifts{position:absolute;left:0;right:0;display:flex;gap:10px;justify-content:center;align-items:flex-end;z-index:3}
+.fir-gifts i{display:block;position:relative;border-radius:5px;box-shadow:0 8px 12px -6px rgba(0,0,0,.4)}
+.fir-gifts i::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;margin-left:-8%;background:#f6dca0}
+.fir-gifts i::after{content:"";position:absolute;top:30%;left:0;right:0;height:16%;background:#f6dca0}
+.fir-gifts .xg1{width:50px;height:38px;background:linear-gradient(#d4283f,#8a1830)}
+.fir-gifts .xg2{width:40px;height:48px;background:linear-gradient(#f1d27a,#c9a03a)}
+.fir-gifts .xg3{width:46px;height:34px;background:linear-gradient(#2b8a60,#134a33)}
+.fir-gifts .xg4{width:36px;height:44px;background:linear-gradient(#fbf1da,#e0c98f)}
+@media(prefers-reduced-motion:reduce){.fir-in .orn,.fir-gl,.fir-star{animation:none}}
