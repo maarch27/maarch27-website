@@ -647,3 +647,6 @@ html[data-look="3"] .xmas.first .head{align-self:center}
 @keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
 @media(prefers-reduced-motion:reduce){.garland li{animation:none}}
 @media(max-width:560px){.garland{gap:26px 14px}.garland .bauble{width:78px;height:78px}}
+.door .gift{top:4px;right:5px;font-size:.8rem}
+.door.gold-door small{padding:0 4px;text-align:center;line-height:1.2}
+.xmas.first .actions .btn{white-space:nowrap}
