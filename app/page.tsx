@@ -309,12 +309,19 @@ function parisNow() {
   const g = (t: string) => Number(p.find((x) => x.type === t)?.value);
   return new Date(g("year"), g("month") - 1, g("day"), g("hour") % 24, g("minute"));
 }
-/* Christmas break: 24 December to 1 January */
-const isBreak = (m: number, d: number) => (m === 11 && d >= 24) || (m === 0 && d <= 1);
+/* Closed: 25 and 26 December and 1 January. */
+const isBreak = (m: number, d: number) => (m === 11 && (d === 25 || d === 26)) || (m === 0 && d === 1);
+/* Extra holiday days that are open for calls on any weekday: 23, 24 and 27 to 31 December (edit this list to change them) */
+const isHolidayOpen = (m: number, d: number) => m === 11 && [23, 24, 27, 28, 29, 30, 31].includes(d);
+const isCallDay = (y: number, m: number, d: number) => isHolidayOpen(m, d) || (CALL_DAYS.includes(new Date(y, m, d).getDay()) && !isBreak(m, d));
 /* Which call times already look taken on a day (the same for every visitor).
    In some weeks one of Tue/Wed/Thu is fully booked, in others two; other days have 0 to 2 times taken. */
 function takenHours(y: number, m: number, d: number) {
   const dt = new Date(y, m, d), dow = dt.getDay();
+  if (isHolidayOpen(m, d)) {   // holiday days always keep 2 or 3 times open
+    const hk = `${y}-${pad(m + 1)}-${pad(d)}`;
+    return [...CALL_HOURS].sort((p, q) => hashOf(hk + p) - hashOf(hk + q)).slice(0, hashOf(hk) % 2);
+  }
   const week = Math.floor(dt.getTime() / 604800000);
   if (hashOf("wk" + week + "a") % 3 === 0 && dow === CALL_DAYS[hashOf("wk" + week) % CALL_DAYS.length]) return CALL_HOURS;
   if (hashOf("wk" + week + "b") % 2 === 0 && dow === CALL_DAYS[(hashOf("wk" + week) + 1) % CALL_DAYS.length]) return CALL_HOURS;
@@ -346,7 +353,7 @@ function Booking() {
   const dim = new Date(y, m + 1, 0).getDate();
   const earliest = now.getTime() + NOTICE_HOURS * 3600000;
   const freeHours = (yy: number, mm: number, d: number) =>
-    CALL_DAYS.includes(new Date(yy, mm, d).getDay()) && !isBreak(mm, d)
+    isCallDay(yy, mm, d)
       ? CALL_HOURS.filter((h) => !takenHours(yy, mm, d).includes(h) && new Date(yy, mm, d, h).getTime() >= earliest)
       : [];
   const dayName = (yy: number, mm: number, d: number) => new Date(yy, mm, d).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
@@ -387,7 +394,7 @@ function Booking() {
           {Array.from({ length: dim }, (_, i) => {
             const d = i + 1;
             const past = new Date(y, m, d, 23).getTime() < now.getTime();
-            const callDay = CALL_DAYS.includes(new Date(y, m, d).getDay());
+            const callDay = isCallDay(y, m, d);
             const brk = isBreak(m, d) && !past;
             const free = past ? [] : freeHours(y, m, d);
             const allTaken = callDay && !past && !brk && takenHours(y, m, d).length === CALL_HOURS.length;
@@ -398,7 +405,7 @@ function Booking() {
           })}
         </div>
         <ul className="bk-legend"><li><i className="lg open" />Open</li><li><i className="lg booked" />Booked</li><li><i className="lg off" />Not available</li></ul>
-        <p className="bk-note">Calls on Tuesday, Wednesday and Thursday, {CALL_HOURS[0]}:00 to {CALL_HOURS[CALL_HOURS.length - 1] + 1}:00 France time. Book at least 24 hours ahead. Closed 24 December to 1 January.</p>
+        <p className="bk-note">Calls on Tuesday, Wednesday and Thursday, {CALL_HOURS[0]}:00 to {CALL_HOURS[CALL_HOURS.length - 1] + 1}:00 France time. Holiday special: also open 23, 24 and 27 to 31 December. Book at least 24 hours ahead. Closed 25 and 26 December and 1 January.</p>
       </div>
 
       <aside className="bk-side" aria-live="polite">
@@ -645,6 +652,18 @@ export default function Home() {
         <div className="xm-cta rv"><p>Planning a Christmas or New Year launch? Holiday spots go quickly.</p><a className="btn gold-btn" href="#book">Book a holiday call</a></div>
       </section>
 
+      {/* BRANDS */}
+      <section className="trusted">
+        <Float src="shoes-italo.jpg" side="l" shape={4} />
+        <div className="head rv"><div><p className="no">07 · Brands</p><h2>Worked with <em className="gold">500+ brands.</em></h2></div><p>A few of the names I’ve created for, from global beauty houses to new launches.</p></div>
+        <ul className="logos">{brands.map(([name, file], i) => (
+          <li key={file} className="rv">
+            <div className={`badge sh-${shapeCycle[i % 4]}`}><div className={`badge-in sh-${shapeCycle[i % 4]}`}><Img src={`/brands/${file}.png`} alt={name} /></div></div>
+            <span>{name}</span>
+          </li>
+        ))}</ul>
+      </section>
+
       {/* ABOUT */}
       <section className="about" id="about">
         <div className="cluster rv" aria-label="Photos of Mariam">
@@ -691,17 +710,6 @@ export default function Home() {
           </li>
         ))}</ol>
 
-        <div className="versus rv">
-          <h3>Why not just <em className="gold">any creator?</em></h3>
-          <div className="vs-wrap">
-          <div className="vs-photos" aria-hidden="true"><Img src={P("dossier-lying.jpg")} alt="" pos="center 30%" /><Img src={P("camera-orange.jpg")} alt="" pos="center 70%" /></div>
-          <div className="vs">
-            <div className="vs-h">Often</div><div className="vs-h me">With me</div>
-            {versus.map(([a, b]) => (<div className="vs-row" key={a}><p className="x">{a}</p><p className="y">{b}</p></div>))}
-          </div>
-          </div>
-        </div>
-
         <div className="process rv">
           <h3>How we work <em className="gold">together</em></h3>
           <ol>{steps.map(([t, d], i) => <li key={t}><b className="gold">0{i + 1}</b><h4>{t}</h4><p>{d}</p></li>)}</ol>
@@ -740,7 +748,6 @@ export default function Home() {
       <section className="worlds" id="worlds">
         <div className="head rv"><div><p className="no">05 · Campaigns</p><h2>Pick a world. <em className="gold">Press play.</em></h2></div><p>Choose a category and press play on a real campaign from my Instagram.</p></div>
         <div className="chips" role="tablist">{cats.map((c) => <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "on" : ""} onClick={() => setCat(c)}>{c}</button>)}</div>
-        <div className="palette"><div>{palettes[cat].c.map((c) => <i key={c} style={{ background: c }} title={c} />)}</div><p>{cat} palette: {palettes[cat].note}</p></div>
         <div className="mosaic" key={cat}>
           {world.map((r) => (
             <button key={r.id} className="tile reel" onClick={() => setReel(r)} aria-label={`Play ${r.title}`}><ReelCover r={r} /><span className="play" aria-hidden="true">▶</span></button>
@@ -766,18 +773,6 @@ export default function Home() {
           })}
         </div>
         <div className="film-more rv"><button className="btn line" onClick={() => gallery[0] && openPhotos(gallery, gallery[0])}>See all {gallery.length} photos</button></div>
-      </section>
-
-      {/* BRANDS */}
-      <section className="trusted">
-        <Float src="shoes-italo.jpg" side="l" shape={4} />
-        <div className="head rv"><div><p className="no">07 · Brands</p><h2>Worked with <em className="gold">500+ brands.</em></h2></div><p>A few of the names I’ve created for, from global beauty houses to new launches.</p></div>
-        <ul className="logos">{brands.map(([name, file], i) => (
-          <li key={file} className="rv">
-            <div className={`badge sh-${shapeCycle[i % 4]}`}><div className={`badge-in sh-${shapeCycle[i % 4]}`}><Img src={`/brands/${file}.png`} alt={name} /></div></div>
-            <span>{name}</span>
-          </li>
-        ))}</ul>
       </section>
 
       {/* SERVICES */}
