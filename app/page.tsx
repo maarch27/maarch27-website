@@ -668,7 +668,7 @@ export default function Home() {
         <ul className="garland">{[...brands.map(([n, f]) => [n, f] as [string, string | null]), ...wordBrands.map((n) => [n, null] as [string, string | null])].map(([name, file], i) => (
           <li key={name} className="rv" style={{ ["--len" as string]: `${[18, 54, 30, 70, 40, 12, 60, 26][i % 8]}px`, ["--sw" as string]: `${(i % 5) * -0.7}s` }}>
             <span className="cord" aria-hidden="true" />
-            <span className={`bauble ${["red", "gold", "cream", "red", "gold", "red", "gold", "green"][i % 8]} ${["round", "drop", "round", "oval", "round", "drop", "oval"][i % 7]}`}><span className="cap" aria-hidden="true" /><span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span></span>
+            <span className={`bauble ${["red", "gold", "cream", "red", "gold", "red", "gold", "green"][i % 8]} ${["m", "l", "s", "m", "l", "s", "m"][i % 7]}${i % 3 === 0 ? " band" : ""}`}><span className="cap" aria-hidden="true" /><span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span></span>
           </li>
         ))}</ul>
       </section>

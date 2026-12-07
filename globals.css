@@ -698,3 +698,13 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .sticky-cta span{margin:0 6px}
 @media(prefers-reduced-motion:reduce){.garland::after,.garland .bauble::before{animation:none}}
 .garland .bauble .disc em{font-size:.64rem;line-height:1.05;padding:0 2px;word-break:keep-all}
+
+/* ornaments: classic round baubles in three sizes (no egg shapes) */
+.garland .bauble.round,.garland .bauble.oval,.garland .bauble.drop,.garland .bauble{border-radius:50%}
+.garland .bauble.s{width:72px;height:72px}
+.garland .bauble.m{width:86px;height:86px}
+.garland .bauble.l{width:100px;height:100px}
+.garland .bauble .disc{margin-top:0}
+.garland .bauble.band::after{content:"";position:absolute;left:0;right:0;top:50%;height:16%;transform:translateY(-50%);background:linear-gradient(rgba(255,255,255,.0),rgba(246,220,160,.9) 20%,rgba(246,220,160,.9) 80%,rgba(255,255,255,0));border-radius:0;z-index:0;opacity:.85;clip-path:circle(50%)}
+.garland .bauble .disc{position:relative;z-index:1}
+.garland li{margin:0 2px}
