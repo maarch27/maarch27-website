@@ -43,6 +43,11 @@ const USED = new Set<string>([HERO, ...HERO4, ...ABOUT, ME_PHOTO, ...WHYNOT, ...
 const GALLERY_FIRST = ["IMG_4616.JPG", "swimwear-edit.jpg", "armani-violins.jpg", "travel-grid.jpg", "IMG_1701.JPG", "bowling-polka.jpg", "dossier-flatlay.jpg", "IMG_4554.JPG", "camera-pool.jpg", "IMG_5214.jpg", "IMG_4830.JPG", "green-mask.jpg"];
 
 type Reel = { id: string; type?: "p"; title: string; cat: Cat; tag?: string; xmas?: true };
+/* Instagram ids grow with time, so comparing them in this alphabet puts the newest post first. */
+const IG_ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const igRank = (id: string) => { let n = 0; for (let i = 0; i < 11; i++) n = n * 64 + Math.max(0, IG_ABC.indexOf(id[i] ?? "A")); return n; };
+const newest = (a: { id: string }, b: { id: string }) => igRank(b.id) - igRank(a.id);
+
 const reels: Reel[] = [
   // Beauty
   { id: "DfOxsGrxWi8", title: "Advent calendar sneak peek", cat: "Beauty", tag: "Christmas", xmas: true },
@@ -85,6 +90,11 @@ const reels: Reel[] = [
   { id: "DfFhgq8RoP4", title: "Behind the scenes of a creator day", cat: "Lifestyle", tag: "Creator life" },
   { id: "DeBBztMI6Rl", title: "My story", cat: "Lifestyle", tag: "Creator life" },
   { id: "DbYs4y6I9uN", title: "Fragment Dossier", cat: "Lifestyle" },
+  { id: "DeZq_9mIbtb", title: "Hi, I'm Mariam", cat: "Lifestyle", tag: "Creator life" },
+  { id: "DdRvsjZxd9q", title: "What brands really want", cat: "Lifestyle", tag: "Creator life" },
+  { id: "Dd40qPFI4LR", title: "AUPEN bag moment in Paris", cat: "Fashion", tag: "Bags" },
+  { id: "DbZkxcyIlID", title: "Color roulette", cat: "Fashion", tag: "Shein" },
+  { id: "DbRMsFkxtyO", title: "A TV you can move anywhere", cat: "Tech", tag: "Gadget" },
   { id: "DWpYfPuiNXh", title: "Vlog", cat: "Lifestyle" },
 ];
 // Cover photos for reels (real Instagram covers in public/reels/<id>.jpg win when present)
@@ -134,14 +144,14 @@ const tickerB = brands.slice(12).map((b) => b[0]);
 const shapeCycle = ["scallop", "squircle", "arch", "blob"] as const;
 
 const skills = ["Creative direction", "Scriptwriting", "Video editing", "Viral hooks", "Voice-over", "On-camera", "Photography", "Graphic design"];
-const facts: [string, string][] = [["153K", "Instagram followers"], ["500+", "brands"], ["4+", "years creating"], ["1.0M", "views in 30 days"]];
+const facts: [string, string][] = [["150K", "Instagram followers"], ["500+", "brands"], ["4+", "years creating"], ["1.0M", "views in 30 days"]];
 
 const why: { t: string; d: string }[] = [
   { t: "Real lifestyle, not staged ads", d: "Your product enters a real day, so people recognise themselves in it and trust it." },
   { t: "A strategy behind every frame", d: "I build the hook, story and call to action around your goal: awareness, sales or installs." },
   { t: "Hooks that stop the scroll", d: "I write the first second first, and deliver hook variations so you can test what works." },
   { t: "A pro setup, one person to brief", d: "My own studio, camera and lighting, with concept, filming, editing and voice-over from me." },
-  { t: "An audience that listens", d: "153K followers, 95% in the USA and Europe, 70% women, with whitelisting and usage rights available." },
+  { t: "An audience that listens", d: "150K followers, 95% in the USA and Europe, 70% women, with whitelisting and usage rights available." },
 ];
 const versus: [string, string][] = [
   ["Generic scripts that could be for any brand", "A concept built around your product, your tone and your goal"],
@@ -456,26 +466,29 @@ function Booking() {
 
 /* A designed cover for reels (shown instead of loading Instagram until pressed). */
 /* 31-day Christmas + New Year advent calendar. Reel doors open the real campaign. */
-const DOOR_DAYS = [3, 8, 11, 14, 17, 20, 22];
-const DOOR_WORDS: Record<number, string> = { 1: "Cozy", 2: "Glow", 4: "Gift", 5: "Sparkle", 6: "Velvet", 7: "Wish", 9: "Candle", 10: "Gold", 12: "Cheers", 13: "Snow", 15: "Ribbon", 16: "Warm", 18: "Giftwrap", 19: "Fireside", 21: "Winter", 23: "Eve", 25: "Merry Christmas", 26: "Rest", 27: "Treat", 28: "Cozy night", 29: "Reset", 30: "Resolve", 31: "Happy New Year" };
+/* Calendar: doors open day by day (France date). Doors with photos play a real reel; 24 and 31 are gold. */
+const PHOTO_DOORS = [2, 4, 7, 9, 12, 15, 18, 20, 22, 26, 28];
+const DOOR_WORDS: Record<number, string> = { 1: "Cozy", 3: "Glow", 5: "Gift", 6: "Sparkle", 8: "Wish", 10: "Candle", 11: "Gold", 13: "Snow", 14: "Cheers", 16: "Ribbon", 17: "Warm", 19: "Fireside", 21: "Winter", 23: "Eve", 25: "Merry Christmas", 27: "Treat", 29: "Reset", 30: "Resolve" };
 function Advent({ items, onPlay }: { items: Reel[]; onPlay: (r: Reel) => void }) {
-  const [open, setOpen] = useState<Record<number, true>>({});
+  const [today, setToday] = useState(0);   // 0 until the page knows the date
+  useEffect(() => { const n = parisNow(); setToday(n.getFullYear() > 2026 || n.getMonth() === 0 ? 31 : n.getFullYear() === 2026 && n.getMonth() === 11 ? n.getDate() : 0); }, []);
+  const pool = items.length ? items : [];
   return (
     <div className="adv" role="list" aria-label="Christmas and New Year calendar">
       {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => {
-        const ri = DOOR_DAYS.indexOf(d);
-        const r = ri >= 0 ? items[ri] : undefined;
+        const isOpen = d <= today;
+        const pi = PHOTO_DOORS.indexOf(d);
+        const r = pi >= 0 && pool.length ? pool[pi % pool.length] : undefined;
+        if (d === 24 || d === 31) return <a key={d} role="listitem" className="door gold-door" href="#book"><b>{d}</b><small>{d === 24 ? "Book a call" : "Happy New Year"}</small></a>;
         if (r) return (
-          <button key={d} role="listitem" className="door photo" onClick={() => onPlay(r)} aria-label={`Day ${d}: ${r.title}`}>
+          <button key={d} role="listitem" className={`door photo${isOpen ? "" : " peek"}`} onClick={() => onPlay(r)} aria-label={`Day ${d}: ${r.title}`}>
             <ReelCover r={r} /><b>{d}</b><span className="play" aria-hidden="true">▶</span>
           </button>
         );
-        if (d === 24) return <a key={d} role="listitem" className="door gold-door" href="#book"><b>24</b><small>Book a call</small></a>;
-        const isOpen = !!open[d];
         return (
-          <button key={d} role="listitem" className={`door${isOpen ? " is-open" : ""}${d >= 25 ? " ny" : ""}`} onClick={() => setOpen((o) => ({ ...o, [d]: true }))} aria-label={`Open door ${d}`}>
+          <div key={d} role="listitem" className={`door${isOpen ? " is-open" : ""}${d >= 25 ? " ny" : ""}`}>
             {isOpen ? <em>{DOOR_WORDS[d] || "✦"}</em> : <><b>{d}</b><i aria-hidden="true">✦</i></>}
-          </button>
+          </div>
         );
       })}
     </div>
@@ -583,8 +596,8 @@ export default function Home() {
   })();
   const openPhotos = (list: string[], name: string) => setLb({ items: list.map(P), i: Math.max(0, list.indexOf(name)) });
 
-  const world = cat === "Christmas" ? reels.filter((r) => r.xmas) : reels.filter((r) => r.cat === cat);
-  const xmasReels = reels.filter((r) => r.xmas);
+  const world = (cat === "Christmas" ? reels.filter((r) => r.xmas) : reels.filter((r) => r.cat === cat)).slice().sort(newest);
+  const xmasReels = reels.filter((r) => r.xmas).slice().sort(newest);
 
   const send = async (e: React.SyntheticEvent) => {
     e.preventDefault();
@@ -623,14 +636,14 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow">UGC creator · Booked worldwide</p>
           <p className="xm-badge"><i aria-hidden="true">❄</i> Christmas 2026 <span>·</span> holiday campaigns open</p>
-          <p className="avail"><i aria-hidden="true">✦</i> Limited monthly availability <span>·</span> A brand favorite</p>
+          <p className="avail"><i aria-hidden="true">✦</i> Limited spots <span>·</span> A brand favorite</p>
           <h1><span className="spark s1">✦</span><span className="spark s2">✦</span>Mariam <em className="gold">Ch</em></h1>
           <span className="rot" aria-hidden="true"><span>Beauty</span><span>Fashion</span><span>Tech</span><span>Lifestyle</span><span>Accessories</span></span>
-          <p className="lede">Films that make people stop, feel and buy. Made for 500+ brands, with a limited number of spots each month.</p>
+          <p className="lede">Films that make people stop, feel and buy. Made for 500+ brands, with limited spots each month.</p>
           <div className="actions"><a className="btn" href="#book">Book a call</a><a className="btn line" href="#worlds">See my work</a></div>
         </div>
         <div className="hero-img"><Img src={P(HERO)} alt="Mariam, UGC creator" pos={HERO_POS} eager /></div>
-        <div className="chip a"><b className="gold" data-count="153" data-suffix="K">153K</b><span>Instagram followers</span></div>
+        <div className="chip a"><b className="gold" data-count="150" data-suffix="K">150K</b><span>Instagram followers</span></div>
         <div className="chip b"><b className="gold" data-count="500" data-suffix="+">500+</b><span>brands trusted me</span></div>
       </section>
 
@@ -641,8 +654,8 @@ export default function Home() {
 
       {/* CHRISTMAS EDIT */}
       <section className="xmas" id="christmas">
-        <div className="head rv"><div><p className="no">✦ Holiday 2026</p><h2>31 days of <em className="gold">Maarch.</em></h2></div><p>Christmas through New Year, one door a day. Photo doors are real holiday campaigns: tap to play the reel. Door 24 is for you.</p></div>
-        <Advent items={xmasReels} onPlay={setReel} />
+        <div className="head rv"><div><p className="no">✦ Holiday 2026</p><h2>31 days of <em className="gold">Maarch.</em></h2></div><p>Christmas through New Year, one door opens every day. Photo doors are real campaigns: tap to play the reel. Doors 24 and 31 are gold.</p></div>
+        <Advent items={reels.slice().sort(newest)} onPlay={setReel} />
         <h3 className="adv-sub rv">Behind the doors.</h3>
         <div className="mosaic xm-grid">
           {xmasReels.map((r) => (
@@ -722,7 +735,7 @@ export default function Home() {
         <div className="head rv"><div><p className="no">04 · Proof</p><h2>Proof, <em className="gold">not promises.</em></h2></div><p>My real profiles and the words brands have sent me after working together.</p></div>
         <div className="proof-top rv">
           <div className="plats">
-            {[{ n: "Instagram", s: "/stats/instagram.jpg", c: "153K followers" }, { n: "TikTok", s: "/stats/tiktok.jpg", c: "Fashion · Beauty · Lifestyle" }].map((p) => !noShot[p.n] && (
+            {[{ n: "Instagram", s: "/stats/instagram.jpg", c: "150K followers" }, { n: "TikTok", s: "/stats/tiktok.jpg", c: "Fashion · Beauty · Lifestyle" }].map((p) => !noShot[p.n] && (
               <button key={p.n} className="pshot" onClick={() => setLb({ items: [p.s], i: 0 })} aria-label={`Open ${p.n} screenshot`}>
                 <Img src={p.s} alt={`${p.n} profile`} pos="top" onFail={() => setNoShot((s) => ({ ...s, [p.n]: true }))} />
                 <span>{p.n}<small>{p.c}</small></span>

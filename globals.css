@@ -592,3 +592,6 @@ html[data-look="3"] .why{background:linear-gradient(#fffaf0,#f7ead0 60%,#fffaf0)
 @media(max-width:720px){.adv{grid-template-columns:repeat(5,1fr);gap:8px;padding:10px}}
 @media(max-width:420px){.adv{grid-template-columns:repeat(4,1fr)}}
 .door .rcover{display:block}.door .rcover .rtag,.door .rcover .rtitle{display:none}
+
+.door.peek::after{content:"";position:absolute;inset:0;background:rgba(40,8,16,.55)}.door.peek b{z-index:3}
+.door.photo{padding:0}
