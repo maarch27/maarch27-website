@@ -448,6 +448,33 @@ function Booking() {
 }
 
 /* A designed cover for reels (shown instead of loading Instagram until pressed). */
+/* 31-day Christmas + New Year advent calendar. Reel doors open the real campaign. */
+const DOOR_DAYS = [3, 8, 11, 14, 17, 20, 22];
+const DOOR_WORDS: Record<number, string> = { 1: "Cozy", 2: "Glow", 4: "Gift", 5: "Sparkle", 6: "Velvet", 7: "Wish", 9: "Candle", 10: "Gold", 12: "Cheers", 13: "Snow", 15: "Ribbon", 16: "Warm", 18: "Giftwrap", 19: "Fireside", 21: "Winter", 23: "Eve", 25: "Merry Christmas", 26: "Rest", 27: "Treat", 28: "Cozy night", 29: "Reset", 30: "Resolve", 31: "Happy New Year" };
+function Advent({ items, onPlay }: { items: Reel[]; onPlay: (r: Reel) => void }) {
+  const [open, setOpen] = useState<Record<number, true>>({});
+  return (
+    <div className="adv" role="list" aria-label="Christmas and New Year calendar">
+      {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => {
+        const ri = DOOR_DAYS.indexOf(d);
+        const r = ri >= 0 ? items[ri] : undefined;
+        if (r) return (
+          <button key={d} role="listitem" className="door photo" onClick={() => onPlay(r)} aria-label={`Day ${d}: ${r.title}`}>
+            <ReelCover r={r} /><b>{d}</b><span className="play" aria-hidden="true">▶</span>
+          </button>
+        );
+        if (d === 24) return <a key={d} role="listitem" className="door gold-door" href="#book"><b>24</b><small>Book a call</small></a>;
+        const isOpen = !!open[d];
+        return (
+          <button key={d} role="listitem" className={`door${isOpen ? " is-open" : ""}${d >= 25 ? " ny" : ""}`} onClick={() => setOpen((o) => ({ ...o, [d]: true }))} aria-label={`Open door ${d}`}>
+            {isOpen ? <em>{DOOR_WORDS[d] || "✦"}</em> : <><b>{d}</b><i aria-hidden="true">✦</i></>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function ReelCover({ r }: { r: Reel }) {
   return (
     <span className="rcover">
@@ -607,7 +634,9 @@ export default function Home() {
 
       {/* CHRISTMAS EDIT */}
       <section className="xmas" id="christmas">
-        <div className="head rv"><div><p className="no">✦ Holiday 2026</p><h2>The Christmas <em className="gold">edit.</em></h2></div><p>Advent calendars, gift ideas, sparkle and winter skin: the holiday campaigns I made this season. Press play to watch them.</p></div>
+        <div className="head rv"><div><p className="no">✦ Holiday 2026</p><h2>31 days of <em className="gold">Maarch.</em></h2></div><p>Christmas through New Year, one door a day. Photo doors are real holiday campaigns: tap to play the reel. Door 24 is for you.</p></div>
+        <Advent items={xmasReels} onPlay={setReel} />
+        <h3 className="adv-sub rv">Behind the doors.</h3>
         <div className="mosaic xm-grid">
           {xmasReels.map((r) => (
             <button key={r.id} className="tile reel" onClick={() => setReel(r)} aria-label={`Play ${r.title}`}><ReelCover r={r} /><span className="play" aria-hidden="true">▶</span></button>

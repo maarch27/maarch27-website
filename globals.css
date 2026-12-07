@@ -569,3 +569,26 @@ html[data-look="3"] .services .no,html[data-look="3"] .services small,html[data-
 html[data-look="3"] .services>ul,html[data-look="3"] .services>ul>li{border-color:rgba(212,175,90,.55)}
 html[data-look="3"] .trusted{background:linear-gradient(#fbf3e4,#f3e4c6)}
 html[data-look="3"] .why{background:linear-gradient(#fffaf0,#f7ead0 60%,#fffaf0)}
+
+/* ---- 31-day advent calendar ---- */
+.adv{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;padding:16px;margin:0 0 46px;border:1px solid rgba(212,175,90,.6);border-radius:18px;background:rgba(255,255,255,.03);box-shadow:0 0 40px -12px rgba(212,175,90,.35)}
+.door{position:relative;aspect-ratio:3/4;border-radius:10px;border:1px solid rgba(212,175,90,.65);background:linear-gradient(160deg,#a3182f,#6b0f21);color:#ffeccb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;cursor:pointer;font-family:var(--serif);transition:transform .35s,box-shadow .35s;box-shadow:inset 0 0 14px rgba(0,0,0,.35)}
+.door b{font-size:clamp(1.1rem,2.4vw,1.8rem);font-weight:400;text-shadow:0 1px 6px rgba(0,0,0,.6);z-index:2}
+.door i{font-style:normal;font-size:.7rem;color:var(--gold)}
+.door:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 14px 26px -10px rgba(0,0,0,.8),0 0 18px rgba(212,175,90,.5)}
+.door.ny{background:linear-gradient(160deg,#2b0a14,#12050a)}
+.door.is-open{background:radial-gradient(circle,#f1dca0,#d4af5a);color:#4a0817;animation:pop .5s}
+.door.is-open em{font-size:clamp(.8rem,1.6vw,1.1rem);padding:4px;text-align:center;line-height:1.15}
+.door.photo{padding:0;border-color:var(--gold)}
+.door.photo>*:first-child{position:absolute;inset:0;width:100%;height:100%}
+.door.photo b{position:absolute;top:6px;left:8px;font-size:1rem}
+.door.photo .play{position:absolute;right:6px;bottom:6px;font-size:.7rem;color:#fff;background:rgba(0,0,0,.45);border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+.door.gold-door{background:linear-gradient(160deg,#f1dca0,#d4af5a);color:#4a0817;text-decoration:none;box-shadow:0 0 24px rgba(241,220,160,.55);animation:glowpulse 2.4s infinite}
+.door.gold-door b{color:#4a0817;text-shadow:none}
+.door.gold-door small{font-family:var(--sans,inherit);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase}
+.adv-sub{font-family:var(--serif);font-style:italic;font-weight:400;color:#ffeccb;font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 18px}
+@keyframes pop{0%{transform:scale(.8) rotateY(90deg)}100%{transform:none}}
+@keyframes glowpulse{50%{box-shadow:0 0 36px rgba(241,220,160,.95)}}
+@media(max-width:720px){.adv{grid-template-columns:repeat(5,1fr);gap:8px;padding:10px}}
+@media(max-width:420px){.adv{grid-template-columns:repeat(4,1fr)}}
+.door .rcover{display:block}.door .rcover .rtag,.door .rcover .rtitle{display:none}
