@@ -284,7 +284,7 @@ function BrandTree({ items }: { items: [string, string | null][] }) {
     f(); window.addEventListener("resize", f);
     return () => window.removeEventListener("resize", f);
   }, []);
-  const colors = ["red", "gold", "green", "wine", "gold", "red", "green", "cream"];
+  const colors = ["green", "gold", "red", "green", "cream", "gold", "red", "green"];
   const cx = FIR_W / 2;
   const layers = Array.from({ length: 5 }, (_, i) => {
     const step = (FIR_H - FIR_TOP - 20) / 5;
@@ -303,8 +303,8 @@ function BrandTree({ items }: { items: [string, string | null][] }) {
     <div className="fir" style={{ height: (FIR_H + 90) * s }}>
       <div className="fir-in" style={{ width: FIR_W, height: FIR_H + 90, transform: `scale(${s})` }}>
         <svg width={FIR_W} height={FIR_H + 20} aria-hidden="true">
-          <defs><linearGradient id="firg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3aa874" stopOpacity=".55" /><stop offset="1" stopColor="#1f6e4c" stopOpacity=".7" /></linearGradient></defs>
-          {layers.map((d, i) => <path key={i} d={d} fill="url(#firg)" stroke="#c9a03a" strokeWidth="2" />)}
+          <defs><linearGradient id="firg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3aa874" stopOpacity=".10" /><stop offset="1" stopColor="#1f6e4c" stopOpacity=".18" /></linearGradient></defs>
+          {layers.map((d, i) => <path key={i} d={d} fill="url(#firg)" stroke="#1f7a52" strokeWidth="2.6" strokeLinejoin="round" />)}
           {Array.from({ length: 7 }, (_, i) => { const y = FIR_TOP + (i + 1) * 52, w = firHalf(y) - 6; return <path key={i} className="fir-gl" d={`M${cx - w},${y} Q${cx},${y + 34} ${cx + w},${y}`} fill="none" stroke="#f1d27a" strokeWidth="2.5" strokeDasharray="1 7" strokeLinecap="round" />; })}
         </svg>
         <span className="fir-star" aria-hidden="true">★</span>
