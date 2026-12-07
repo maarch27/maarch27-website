@@ -739,3 +739,9 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .orn.gift .disc{border-radius:10px;width:66%}
 @media(max-width:700px){.orn{--d:calc((100vw - 56px)/5.2)}.tree{padding-top:70px}.tree-star{font-size:58px}.orn .disc em{font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){.orn,.orn.ball::before,.tree-star{animation:none}}
+@media(max-width:700px){
+.orn{--d:calc((100vw - 40px)/5.5)}
+.tree-row{gap:4px;margin-bottom:-2px}
+.tree-body{top:50px;bottom:50px;clip-path:polygon(50% 0,80% 38%,66% 38%,91% 68%,77% 68%,100% 100%,0 100%,23% 68%,9% 68%,34% 38%,20% 38%)}
+.orn .disc em{font-size:.44rem;line-height:1;padding:0;overflow-wrap:normal;white-space:normal;letter-spacing:-.01em}
+}
