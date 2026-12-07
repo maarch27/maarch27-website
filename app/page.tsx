@@ -139,6 +139,7 @@ const brands: [string, string][] = [
   ["Shein", "shein"], ["Pepper Mayo", "pepper-mayo"], ["Italo Jewelry", "italo-jewelry"], ["JW Pei", "jw-pei"], ["Von Dutch", "von-dutch"], ["Bob and Brad", "bob-and-brad"],
   ["Totwoo", "totwoo"], ["Pascal", "pascal"], ["Doogee", "doogee"], ["Blackview", "blackview"], ["Perfect Corset", "perfect-corset"],
 ];
+const wordBrands = ["StyleKorean", "StyleWe", "Franco Sarto", "Dossier", "AUPEN", "Tribit", "Pixelpure", "RIHOAS"];
 const tickerA = brands.slice(0, 12).map((b) => b[0]);
 const tickerB = brands.slice(12).map((b) => b[0]);
 const shapeCycle = ["scallop", "squircle", "arch", "blob"] as const;
@@ -466,29 +467,30 @@ function Booking() {
 
 /* A designed cover for reels (shown instead of loading Instagram until pressed). */
 /* 31-day Christmas + New Year advent calendar. Reel doors open the real campaign. */
-/* Calendar: doors open day by day (France date). Doors with photos play a real reel; 24 and 31 are gold. */
-const PHOTO_DOORS = [2, 4, 7, 9, 12, 15, 18, 20, 22, 26, 28];
-const DOOR_WORDS: Record<number, string> = { 1: "Cozy", 3: "Glow", 5: "Gift", 6: "Sparkle", 8: "Wish", 10: "Candle", 11: "Gold", 13: "Snow", 14: "Cheers", 16: "Ribbon", 17: "Warm", 19: "Fireside", 21: "Winter", 23: "Eve", 25: "Merry Christmas", 27: "Treat", 29: "Reset", 30: "Resolve" };
+/* Calendar: a door is open when its day has started in France (or tomorrow's, once it is evening). Every open door shows a real reel or post. 24 and 31 are gold. */
+const PEEK_DOORS = [10, 13, 16, 19, 21, 26, 29];   // a few closed doors show a dim photo teaser
 function Advent({ items, onPlay }: { items: Reel[]; onPlay: (r: Reel) => void }) {
   const [today, setToday] = useState(0);   // 0 until the page knows the date
-  useEffect(() => { const n = parisNow(); setToday(n.getFullYear() > 2026 || n.getMonth() === 0 ? 31 : n.getFullYear() === 2026 && n.getMonth() === 11 ? n.getDate() : 0); }, []);
-  const pool = items.length ? items : [];
+  useEffect(() => {
+    const n = parisNow();
+    const d = n.getFullYear() > 2026 || (n.getFullYear() === 2026 && n.getMonth() === 11 && n.getDate() >= 31) ? 31 : n.getFullYear() === 2026 && n.getMonth() === 11 ? Math.min(31, n.getDate() + 1) : 0;
+    setToday(d);
+  }, []);
+  const pool = items;
+  const reelFor = (d: number) => pool.length ? pool[(d * 7) % pool.length] : undefined;
   return (
     <div className="adv" role="list" aria-label="Christmas and New Year calendar">
       {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => {
         const isOpen = d <= today;
-        const pi = PHOTO_DOORS.indexOf(d);
-        const r = pi >= 0 && pool.length ? pool[pi % pool.length] : undefined;
-        if (d === 24 || d === 31) return <a key={d} role="listitem" className="door gold-door" href="#book"><b>{d}</b><small>{d === 24 ? "Book a call" : "Happy New Year"}</small></a>;
-        if (r) return (
-          <button key={d} role="listitem" className={`door photo${isOpen ? "" : " peek"}`} onClick={() => onPlay(r)} aria-label={`Day ${d}: ${r.title}`}>
-            <ReelCover r={r} /><b>{d}</b><span className="play" aria-hidden="true">▶</span>
+        const r = reelFor(d);
+        if (d === 24 || d === 31) return <a key={d} role="listitem" className="door gold-door" href="#book"><i className="gift" aria-hidden="true">{d === 24 ? "🎁" : "🥂"}</i><b>{d}</b><small>{d === 24 ? "Book a call" : "Happy New Year"}</small></a>;
+        if (r && (isOpen || PEEK_DOORS.includes(d))) return (
+          <button key={d} role="listitem" className={`door photo${isOpen ? "" : " peek"}`} onClick={() => isOpen && onPlay(r)} aria-label={isOpen ? `Day ${d}: ${r.title}` : `Door ${d} opens soon`}>
+            <ReelCover r={r} /><b>{d}</b>{isOpen && <span className="play" aria-hidden="true">▶</span>}
           </button>
         );
         return (
-          <div key={d} role="listitem" className={`door${isOpen ? " is-open" : ""}${d >= 25 ? " ny" : ""}`}>
-            {isOpen ? <em>{DOOR_WORDS[d] || "✦"}</em> : <><b>{d}</b><i aria-hidden="true">✦</i></>}
-          </div>
+          <div key={d} role="listitem" className={`door${d >= 25 ? " ny" : ""}`}><b>{d}</b><i aria-hidden="true">✦</i></div>
         );
       })}
     </div>
@@ -625,54 +627,36 @@ export default function Home() {
       <Snow />
       <header className="top">
         <a href="#home" className="logo">Maarch<span className="gold sub">27</span></a>
-        <nav aria-label="Main"><a href="#christmas">Christmas</a><a href="#about">About</a><a href="#why">Why me</a><a href="#worlds">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+        <nav aria-label="Main"><a href="#home">Calendar</a><a href="#about">About</a><a href="#worlds">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
         <a className="pill" href="#book">Book a call</a>
         <Lights />
       </header>
 
       <div className="prog" aria-hidden="true" />
-      {/* HERO */}
-      <section className="hero" id="home">
-        <div className="hero-copy">
-          <p className="eyebrow">UGC creator · Booked worldwide</p>
-          <p className="xm-badge"><i aria-hidden="true">❄</i> Christmas 2026 <span>·</span> holiday campaigns open</p>
-          <p className="avail"><i aria-hidden="true">✦</i> Limited spots <span>·</span> A brand favorite</p>
-          <h1><span className="spark s1">✦</span><span className="spark s2">✦</span>Mariam <em className="gold">Ch</em></h1>
-          <span className="rot" aria-hidden="true"><span>Beauty</span><span>Fashion</span><span>Tech</span><span>Lifestyle</span><span>Accessories</span></span>
-          <p className="lede">Films that make people stop, feel and buy. Made for 500+ brands, with limited spots each month.</p>
-          <div className="actions"><a className="btn" href="#book">Book a call</a><a className="btn line" href="#worlds">See my work</a></div>
+      {/* HERO: the 31-day calendar */}
+      <section className="xmas first" id="home">
+        <span id="christmas" aria-hidden="true" />
+        <div className="head">
+          <div>
+            <h1 className="sr">Mariam Ch, UGC creator</h1>
+            <p className="eyebrow">UGC creator · Christmas 2026</p>
+            <h2>31 days of <em className="gold">Maarch.</em></h2>
+            <p className="lede">Open a door and watch a real campaign. Beauty, gifts, fashion and cozy days, made for your Christmas and New Year launch.</p>
+            <p className="xm-facts"><b>150K</b> followers <span>·</span> <b>500+</b> brands <span>·</span> limited spots</p>
+            <div className="actions"><a className="btn gold-btn" href="#book">Open door 24 · Book a call</a><a className="btn line" href="#worlds">See my work</a></div>
+          </div>
         </div>
-        <div className="hero-img"><Img src={P(HERO)} alt="Mariam, UGC creator" pos={HERO_POS} eager /></div>
-        <div className="chip a"><b className="gold" data-count="150" data-suffix="K">150K</b><span>Instagram followers</span></div>
-        <div className="chip b"><b className="gold" data-count="500" data-suffix="+">500+</b><span>brands trusted me</span></div>
-      </section>
-
-      <div className="marquee" aria-label="Brands I have worked with">
-        <div className="row">{[...tickerA, ...tickerA].map((b, i) => <span key={i}>{b}</span>)}</div>
-        <div className="row">{[...tickerB, ...tickerB].map((b, i) => <span key={i}>{b}</span>)}</div>
-      </div>
-
-      {/* CHRISTMAS EDIT */}
-      <section className="xmas" id="christmas">
-        <div className="head rv"><div><p className="no">✦ Holiday 2026</p><h2>31 days of <em className="gold">Maarch.</em></h2></div><p>Christmas through New Year, one door opens every day. Photo doors are real campaigns: tap to play the reel. Doors 24 and 31 are gold.</p></div>
         <Advent items={reels.slice().sort(newest)} onPlay={setReel} />
-        <h3 className="adv-sub rv">Behind the doors.</h3>
-        <div className="mosaic xm-grid">
-          {xmasReels.map((r) => (
-            <button key={r.id} className="tile reel" onClick={() => setReel(r)} aria-label={`Play ${r.title}`}><ReelCover r={r} /><span className="play" aria-hidden="true">▶</span></button>
-          ))}
-        </div>
-        <div className="xm-cta rv"><p>Planning a Christmas or New Year launch? Holiday spots go quickly.</p><a className="btn gold-btn" href="#book">Book a holiday call</a></div>
       </section>
 
       {/* BRANDS */}
       <section className="trusted">
         <Float src="shoes-italo.jpg" side="l" shape={4} />
-        <div className="head rv"><div><p className="no">07 · Brands</p><h2>Worked with <em className="gold">500+ brands.</em></h2></div><p>A few of the names I’ve created for, from global beauty houses to new launches.</p></div>
-        <ul className="logos">{brands.map(([name, file], i) => (
-          <li key={file} className="rv">
-            <div className={`badge sh-${shapeCycle[i % 4]}`}><div className={`badge-in sh-${shapeCycle[i % 4]}`}><Img src={`/brands/${file}.png`} alt={name} /></div></div>
-            <span>{name}</span>
+        <div className="head rv"><div><p className="no">✦ Brands</p><h2>Worked with <em className="gold">500+ brands.</em></h2></div><p>A few of the names I’ve created for, from global beauty houses to new launches.</p></div>
+        <ul className="garland">{[...brands.map(([n, f]) => [n, f] as [string, string | null]), ...wordBrands.map((n) => [n, null] as [string, string | null])].map(([name, file], i) => (
+          <li key={name} className="rv" style={{ ["--len" as string]: `${[18, 54, 30, 70, 40, 12, 60, 26][i % 8]}px`, ["--sw" as string]: `${(i % 5) * -0.7}s` }}>
+            <span className="cord" aria-hidden="true" />
+            <span className="bauble"><span className="cap" aria-hidden="true" />{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span>
           </li>
         ))}</ul>
       </section>
@@ -692,23 +676,6 @@ export default function Home() {
           <p>I don’t just film a product. I plan the strategy, set up the scene in my own studio or out in real life, write the hook, film, edit and voice it myself. Every video is built to feel genuine, because that’s what makes people watch, trust and buy.</p>
           <ul className="facts">{facts.map(([v, l]) => <li key={l}><b className="gold">{v}</b><span>{l}</span></li>)}</ul>
           <ul className="tags">{skills.map((s) => <li key={s}>{s}</li>)}</ul>
-        </div>
-      </section>
-
-      {/* MORE ABOUT ME */}
-      <section className="me" id="me">
-        <div className="me-in">
-          <div className="rv">
-            <p className="no">02 · The person behind the camera</p>
-            <h2>More about <em className="gold">me.</em></h2>
-            <p className="me-intro">{meIntro}</p>
-            <div className="me-photo"><Img src={P(ME_PHOTO)} alt="Mariam at an evening event in Paris" pos="center 35%" /></div>
-          </div>
-          <ul className="me-list">
-            {meFacets.map(([t, d], i) => (
-              <li key={t} className="rv"><span className="me-n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>
-            ))}
-          </ul>
         </div>
       </section>
 
