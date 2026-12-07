@@ -713,3 +713,29 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .garland .bauble.l{width:106px;height:106px}
 .garland .bauble .disc{width:68%}
 .garland .bauble .disc em{font-size:.68rem}
+
+/* ===== Brands as a Christmas tree ===== */
+.tree{position:relative;max-width:860px;margin:30px auto 0;padding:84px 0 70px}
+.tree-star{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:76px;line-height:1;color:#f1c84a;text-shadow:0 0 22px rgba(255,205,80,.9),0 0 50px rgba(255,205,80,.5);animation:starpulse 2.6s ease-in-out infinite;z-index:3}
+@keyframes starpulse{50%{transform:translateX(-50%) scale(1.08);text-shadow:0 0 34px rgba(255,215,100,1),0 0 70px rgba(255,205,80,.7)}}
+.tree-body{position:absolute;left:0;right:0;top:56px;bottom:56px;clip-path:polygon(50% 0,100% 100%,0 100%);background:radial-gradient(60% 60% at 50% 30%,#3c9a68,#1f6e4c 55%,#134a33);filter:drop-shadow(0 20px 20px rgba(40,70,30,.35))}
+.tree-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(246,220,160,.55) 46px 49px);opacity:.55}
+.tree-trunk{position:absolute;left:50%;bottom:0;width:70px;height:62px;margin-left:-35px;background:linear-gradient(90deg,#6b3a1d,#8a5530,#6b3a1d);border-radius:4px 4px 8px 8px;z-index:0}
+.tree-row{position:relative;z-index:2;display:flex;justify-content:center;gap:8px;margin-bottom:-6px}
+.orn{--d:94px;position:relative;width:var(--d);height:var(--d);display:grid;place-items:center;flex:none;animation:sway 5.5s ease-in-out infinite;animation-delay:var(--sw,0s);transform-origin:top center;box-shadow:0 10px 18px -8px rgba(20,30,10,.6)}
+.orn.ball{border-radius:50%;border:2px solid rgba(246,220,160,.9)}
+.orn.ball .cap{position:absolute;top:-9px;left:50%;width:16px;height:10px;margin-left:-8px;border-radius:4px 4px 2px 2px;background:linear-gradient(#f6dca0,#b8913f)}
+.orn.ball::before{content:"";position:absolute;top:10%;left:16%;width:24%;height:15%;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(-30deg);animation:glint 4.5s ease-in-out infinite}
+.orn.red{background:radial-gradient(circle at 30% 24%,#ff7a8a 0,#d4283f 30%,#a3182f 62%,#6b0f21)}
+.orn.gold{background:radial-gradient(circle at 30% 24%,#fff6cf 0,#f1d27a 30%,#d4af5a 62%,#9a741c)}
+.orn.cream{background:radial-gradient(circle at 30% 24%,#fff 0,#fbf1da 40%,#e8d4a0)}
+.orn.wine{background:radial-gradient(circle at 30% 24%,#c24a64 0,#8a1830 40%,#4a0817)}
+.orn .disc{position:relative;z-index:1;width:74%;aspect-ratio:1;border-radius:50%;background:#fffaf0;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(212,175,90,.75)}
+.orn .disc img{width:80%;height:80%;object-fit:contain}
+.orn .disc em{font:italic .72rem/1.05 var(--serif);color:#7a1228;text-align:center;padding:0 3px}
+.orn.gift{border-radius:10px;border:2px solid rgba(246,220,160,.9)}
+.orn.gift::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14%;margin-left:-7%;background:linear-gradient(90deg,#e8c872,#fff0b8,#e8c872)}
+.orn.gift::after{content:"";position:absolute;top:50%;left:0;right:0;height:14%;margin-top:-7%;background:linear-gradient(#e8c872,#fff0b8,#e8c872)}
+.orn.gift .disc{border-radius:10px;width:66%}
+@media(max-width:700px){.orn{--d:calc((100vw - 56px)/5.2)}.tree{padding-top:70px}.tree-star{font-size:58px}.orn .disc em{font-size:.6rem}}
+@media(prefers-reduced-motion:reduce){.orn,.orn.ball::before,.tree-star{animation:none}}

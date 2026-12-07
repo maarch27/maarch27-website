@@ -272,6 +272,46 @@ function StickyCta() {
   return <a href="#book" className={`sticky-cta${show ? " on" : ""}`} aria-hidden={!show} tabIndex={show ? 0 : -1}><i aria-hidden="true">✦</i> Limited holiday spots <span>·</span> Book a call</a>;
 }
 
+/* Brands as ornaments on a Christmas tree: each logo sits inside a coloured bauble, the last row are gift boxes. */
+const TREE_WIDE = [1, 2, 3, 4, 5, 6, 7, 3];
+const TREE_NARROW = [1, 2, 3, 4, 5, 5, 5, 3, 3];
+function BrandTree({ items }: { items: [string, string | null][] }) {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(max-width:700px)");
+    const f = () => setNarrow(m.matches);
+    f(); m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
+  const plan = narrow ? TREE_NARROW : TREE_WIDE;
+  const rows: [string, string | null][][] = [];
+  let at = 0;
+  plan.forEach((n, ri) => { rows.push(items.slice(at, ri === plan.length - 1 ? undefined : at + n)); at += n; });
+  const colors = ["red", "gold", "cream", "wine", "gold", "red", "cream"];
+  let k = 0;
+  return (
+    <div className="tree">
+      <span className="tree-star" aria-hidden="true">★</span>
+      <div className="tree-body" aria-hidden="true" />
+      <span className="tree-trunk" aria-hidden="true" />
+      {rows.map((row, ri) => (
+        <div className="tree-row" key={ri}>
+          {row.map(([name, file]) => {
+            const i = k++;
+            const gift = ri === rows.length - 1;
+            return (
+              <span key={name} className={`orn ${gift ? "gift" : "ball"} ${colors[(i * 3 + ri) % colors.length]}`} style={{ ["--sw" as string]: `${(i % 6) * -0.6}s` }} title={name}>
+                {!gift && <span className="cap" aria-hidden="true" />}
+                <span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span>
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Sparkles() {
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia("(hover:hover)").matches) return;
@@ -665,12 +705,7 @@ export default function Home() {
       <section className="trusted">
         <Float src="shoes-italo.jpg" side="l" shape={4} />
         <div className="head rv"><div><p className="no">✦ Brands</p><h2>Worked with <em className="gold">500+ brands.</em></h2></div><p>A few of the names I’ve created for, from global beauty houses to new launches.</p></div>
-        <ul className="garland">{[...brands.map(([n, f]) => [n, f] as [string, string | null]), ...wordBrands.map((n) => [n, null] as [string, string | null])].map(([name, file], i) => (
-          <li key={name} className="rv" style={{ ["--len" as string]: `${[18, 54, 30, 70, 40, 12, 60, 26][i % 8]}px`, ["--sw" as string]: `${(i % 5) * -0.7}s` }}>
-            <span className="cord" aria-hidden="true" />
-            <span className={`bauble ${["red", "gold", "cream", "red", "gold", "red", "gold", "green"][i % 8]} ${["m", "l", "s", "m", "l", "s", "m"][i % 7]}${i % 3 === 0 ? " band" : ""}`}><span className="cap" aria-hidden="true" /><span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span></span>
-          </li>
-        ))}</ul>
+        <BrandTree items={[...brands.map(([n, f]) => [n, f] as [string, string | null]), ...wordBrands.map((n) => [n, null] as [string, string | null])]} />
       </section>
 
       {/* ABOUT */}
