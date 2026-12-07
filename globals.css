@@ -595,3 +595,27 @@ html[data-look="3"] .why{background:linear-gradient(#fffaf0,#f7ead0 60%,#fffaf0)
 
 .door.peek::after{content:"";position:absolute;inset:0;background:rgba(40,8,16,.55)}.door.peek b{z-index:3}
 .door.photo{padding:0}
+
+/* ===== FINAL LOOK: burgundy calendar hero (your screenshot) + light green sections below ===== */
+html[data-look="3"] .hero{background:radial-gradient(40% 50% at 12% 30%,rgba(255,200,110,.2),transparent 70%),radial-gradient(70% 90% at 80% 20%,#7a1228 0%,#3a0a15 55%,#2a060e 100%)}
+html[data-look="3"] .top{background:linear-gradient(#2a060e,#3a0a15)}
+html[data-look="3"] .xmas{background:radial-gradient(70% 90% at 80% 20%,#7a1228 0%,#3a0a15 60%,#2a060e 100%)}
+html[data-look="3"] .xmas{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px clamp(28px,4vw,64px);align-items:center}
+html[data-look="3"] .xmas>.head{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;margin-bottom:0}
+html[data-look="3"] .xmas>.head h2{font-size:clamp(3rem,6vw,5.6rem);line-height:1}
+html[data-look="3"] .xmas>.adv{grid-column:2;grid-row:1;margin:0}
+html[data-look="3"] .xmas>.adv-sub,html[data-look="3"] .xmas>.mosaic,html[data-look="3"] .xmas>.xm-cta{grid-column:1/-1}
+html[data-look="3"] .xmas>.adv-sub{margin-top:30px}
+html[data-look="3"] .door.gold-door{background:linear-gradient(160deg,#f6dca0,#d4af5a)}
+@media(max-width:900px){html[data-look="3"] .xmas{display:block}html[data-look="3"] .xmas>.head{margin-bottom:28px}}
+/* light green sections */
+html[data-look="3"] .trusted{background:linear-gradient(#e6eed8,#d9e6c6)}
+html[data-look="3"] .about{background:#eef3e2}
+html[data-look="3"] .me{background:linear-gradient(#e6eed8,#eef3e2)}
+html[data-look="3"] .why{background:linear-gradient(#eef3e2,#e1ebd0 60%,#eef3e2)}
+html[data-look="3"] .proof{background:#e6eed8}
+html[data-look="3"] .worlds{background:linear-gradient(#eef3e2,#e1ebd0)}
+html[data-look="3"] .work{background:#eef3e2}
+html[data-look="3"] .book{background:radial-gradient(70% 90% at 20% 10%,#7a1228 0%,#3a0a15 60%,#2a060e 100%)}
+html[data-look="3"] .contact,html[data-look="3"] .foot{background:#2a060e}
+html[data-look="3"] .marquee{background:#3a0a15}
