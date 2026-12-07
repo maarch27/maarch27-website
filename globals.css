@@ -768,3 +768,34 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 @keyframes hue{to{background-position:300% 0}}
 @media(max-width:700px){.hang .orn{--d:calc((100vw - 56px)/4.1)}.hang .orn .disc em{font-size:.62rem;padding:0 3px}}
 @media(prefers-reduced-motion:reduce){.trusted .head h2 em{animation:none}}
+
+/* ===== Layered fir tree with logo baubles ===== */
+.xtree{position:relative;max-width:640px;margin:40px auto 0;padding-top:78px;display:flex;flex-direction:column;align-items:center}
+.xtree .orn{--d:96px;animation:sway 5.5s ease-in-out infinite;animation-delay:var(--sw,0s);transform-origin:top center}
+.xtree .tree-row{margin-bottom:-4px;z-index:2}
+.xt-star{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:84px;line-height:1;color:#f6cf55;text-shadow:0 0 24px rgba(255,205,80,.95),0 0 60px rgba(255,205,80,.55);animation:starpulse 2.6s ease-in-out infinite;z-index:5}
+.tier{position:relative;width:100%;padding:34px 0 30px;margin-top:-26px;display:flex;flex-direction:column;align-items:center;z-index:1}
+.tier::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 20% 30%,rgba(255,217,107,.85) 0 2px,transparent 3px) 0 0/46px 40px,radial-gradient(circle at 70% 70%,rgba(255,120,120,.85) 0 2px,transparent 3px) 0 0/58px 46px,repeating-linear-gradient(115deg,transparent 0 40px,rgba(246,220,160,.35) 40px 43px),linear-gradient(180deg,#2f9a6a,#1f6e4c 50%,#134a33)}
+.tier::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:28px;z-index:-1;background:radial-gradient(circle at 50% 0,#134a33 0 15px,transparent 16px) 0 0/30px 28px repeat-x;filter:drop-shadow(0 8px 6px rgba(20,40,20,.35))}
+.tier.t0{width:34%}.tier.t0::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tier.t1{width:58%}.tier.t1::before{clip-path:polygon(32% 0,68% 0,100% 100%,0 100%)}
+.tier.t2{width:84%}.tier.t2::before{clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.tier.t3{width:100%}.tier.t3::before{clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.tier.t0::after{display:none}.tier.t0{padding-top:30px}
+.xt-trunk{width:70px;height:60px;margin-top:6px;position:relative;z-index:0;background:linear-gradient(90deg,#6b3a1d,#8a5530,#6b3a1d);border-radius:3px 3px 8px 8px}
+.xt-gifts{display:flex;gap:12px;align-items:flex-end;justify-content:center;margin-top:-40px;z-index:3}
+.xt-gifts i{display:block;position:relative;border-radius:6px;box-shadow:0 8px 12px -6px rgba(0,0,0,.4)}
+.xt-gifts i::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;margin-left:-8%;background:#f6dca0}
+.xt-gifts i::after{content:"";position:absolute;top:30%;left:0;right:0;height:16%;background:#f6dca0}
+.xt-gifts .xg1{width:64px;height:48px;background:linear-gradient(#d4283f,#8a1830)}
+.xt-gifts .xg2{width:50px;height:60px;background:linear-gradient(#f1d27a,#c9a03a)}
+.xt-gifts .xg3{width:58px;height:42px;background:linear-gradient(#2b8a60,#134a33)}
+.xt-gifts .xg4{width:46px;height:54px;background:linear-gradient(#fbf1da,#e0c98f)}
+@media(max-width:700px){.xtree{max-width:100%;padding-top:62px}.xtree .orn{--d:calc((100vw - 48px)/5.4)}.xt-star{font-size:62px}.tier{padding:24px 0 22px}.xt-gifts .xg1{width:50px;height:38px}.xt-gifts .xg2{width:40px;height:48px}.xt-gifts .xg3{width:46px;height:34px}.xt-gifts .xg4{width:36px;height:44px}}
+
+/* Tree in a gold arched window with a snowy ground */
+.xtree{max-width:760px;padding:96px 40px 34px;border:2px solid #d4af5a;border-radius:380px 380px 28px 28px;background:radial-gradient(60% 45% at 50% 28%,rgba(255,236,170,.65),transparent 70%),linear-gradient(180deg,rgba(255,250,235,.55),rgba(255,244,214,.2) 60%,#fff 100%);box-shadow:0 0 0 7px rgba(255,250,235,.7),0 0 0 8px rgba(212,175,90,.7),0 30px 50px -28px rgba(120,60,20,.45);overflow:hidden}
+.xtree::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30px;height:90px;border-radius:50% 50% 0 0;background:#fff;box-shadow:0 -6px 18px rgba(255,255,255,.9);z-index:0}
+.xtree .xt-star{top:22px}
+.xt-trunk,.xt-gifts{position:relative}.xt-gifts{z-index:3}
+@media(max-width:700px){.xtree{padding:78px 14px 30px;border-radius:200px 200px 22px 22px}.xtree .xt-star{top:16px}}

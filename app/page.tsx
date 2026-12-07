@@ -272,38 +272,33 @@ function StickyCta() {
   return <a href="#book" className={`sticky-cta${show ? " on" : ""}`} aria-hidden={!show} tabIndex={show ? 0 : -1}><i aria-hidden="true">✦</i> Limited holiday spots <span>·</span> Book a call</a>;
 }
 
-/* Brands as ornaments hanging from pine garlands: each logo sits inside a swaying bauble. */
-function BrandHang({ items }: { items: [string, string | null][] }) {
-  const [per, setPer] = useState(8);
-  useEffect(() => {
-    const m = window.matchMedia("(max-width:700px)");
-    const f = () => setPer(m.matches ? 4 : 8);
-    f(); m.addEventListener("change", f);
-    return () => m.removeEventListener("change", f);
-  }, []);
-  const rails: [string, string | null][][] = [];
-  for (let i = 0; i < items.length; i += per) rails.push(items.slice(i, i + per));
+/* Brands as ornaments on a layered fir: four tiers, each logo filling a coloured bauble, gifts at the base. */
+const TIERS = [[1, 2], [3, 4], [5, 5], [5, 5]];
+function BrandTree({ items }: { items: [string, string | null][] }) {
   const colors = ["red", "gold", "green", "wine", "gold", "red", "green", "cream"];
-  const drops = [18, 52, 30, 64, 24, 46];
   let k = 0;
   return (
-    <div className="hang">
-      {rails.map((row, ri) => (
-        <div className="rail" key={ri}>
-          {row.map(([name, file]) => {
-            const i = k++;
-            return (
-              <span key={name} className="strand" style={{ ["--l" as string]: `${drops[(i + ri) % drops.length]}px`, ["--sw" as string]: `${(i % 7) * -0.7}s` }} title={name}>
-                <span className="string" aria-hidden="true" />
-                <span className={`orn ball ${colors[(i * 3 + ri) % colors.length]}`}>
-                  <span className="cap" aria-hidden="true" />
-                  <span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span>
-                </span>
-              </span>
-            );
-          })}
+    <div className="hang xtree">
+      <span className="xt-star" aria-hidden="true">★</span>
+      {TIERS.map((rows, ti) => (
+        <div className={`tier t${ti}`} key={ti}>
+          {rows.map((n, ri) => (
+            <div className="tree-row" key={ri}>
+              {items.slice(k, k + n).map(([name, file]) => {
+                const i = k++;
+                return (
+                  <span key={name} className={`orn ball ${colors[(i * 3 + ti) % colors.length]}`} style={{ ["--sw" as string]: `${(i % 7) * -0.7}s` }} title={name}>
+                    <span className="cap" aria-hidden="true" />
+                    <span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span>
+                  </span>
+                );
+              })}
+            </div>
+          ))}
         </div>
       ))}
+      <span className="xt-trunk" aria-hidden="true" />
+      <div className="xt-gifts" aria-hidden="true"><i className="xg1" /><i className="xg2" /><i className="xg3" /><i className="xg4" /></div>
     </div>
   );
 }
@@ -701,7 +696,7 @@ export default function Home() {
       <section className="trusted">
         <Float src="shoes-italo.jpg" side="l" shape={4} />
         <div className="head rv"><div><p className="no">✦ Brands</p><h2>Worked with <em className="gold">500+ brands.</em></h2></div><p>A few of the names I’ve created for, from global beauty houses to new launches.</p></div>
-        <BrandHang items={[...brands.map(([n, f]) => [n, f] as [string, string | null]), ...wordBrands.map((n) => [n, null] as [string, string | null])]} />
+        <BrandTree items={[...brands.map(([n, f]) => [n, f] as [string, string | null]), ...wordBrands.map((n) => [n, null] as [string, string | null])]} />
       </section>
 
       {/* ABOUT */}
