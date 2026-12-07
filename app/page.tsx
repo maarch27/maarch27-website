@@ -300,11 +300,11 @@ function Lights() {
 /* ---------------------------------------------------------------------
    BOOKING (change these few lines to change the rules)
    --------------------------------------------------------------------- */
-const CALL_PRICE = "€100";                 // price of one 1-hour call
+const CALL_PRICE = "€250";                 // price of one 1-hour call
 const CALL_HOURS = [14, 15, 16];           // call start times, France time (add 18, 19 later if you like)
 const CALL_DAYS = [2, 3, 4];               // Tuesday, Wednesday, Thursday (0 = Sunday ... 6 = Saturday)
 const NOTICE_HOURS = 24;                   // calls must be booked at least 24 hours ahead
-const PAY_LINK = "";                       // paste your Stripe or PayPal payment link here (https://...)
+const PAY_LINK = "https://paypal.me/MariamCh27/250EUR";   // PayPal link with the amount filled in
 const MONTHS_AHEAD = 2;                    // how many months forward people can browse
 const callTopics = ["Brand collaboration", "UGC strategy for my brand", "Content operations and workflow", "Something else"];
 const includes = ["One hour, one to one, by video call", "Your goals, product and timeline reviewed", "Concept ideas and a clear next step", "A short summary sent to you by email"];
