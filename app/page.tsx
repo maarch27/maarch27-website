@@ -258,6 +258,18 @@ function Snow() {
   }, []);
   return <div className="snow" aria-hidden="true">{flakes.map((f, i) => <i key={i} style={{ left: `${f.l}%`, width: f.s, height: f.s, opacity: f.o, animationDuration: `${f.d}s`, animationDelay: `${f.t}s`, ["--x" as string]: `${f.x}px` }} />)}</div>;
 }
+/* Temporary preview buttons: compare the three Christmas looks (also ?look=2 in the address). Delete this when you have chosen. */
+function LookSwitch() {
+  const [l, setL] = useState("1");
+  useEffect(() => {
+    let v = "1";
+    try { v = new URLSearchParams(location.search).get("look") || localStorage.getItem("look") || "1"; } catch { /* ignore */ }
+    if (!["1", "2", "3"].includes(v)) v = "1";
+    setL(v); document.documentElement.dataset.look = v;
+  }, []);
+  const pick = (v: string) => { setL(v); document.documentElement.dataset.look = v; try { localStorage.setItem("look", v); } catch { /* ignore */ } };
+  return <div className="looks" role="group" aria-label="Compare looks"><span>Look</span>{["1", "2", "3"].map((v) => <button key={v} type="button" className={l === v ? "on" : ""} onClick={() => pick(v)} aria-label={`Look ${v}`}>{v}</button>)}</div>;
+}
 function Lights() {
   return <div className="lights" aria-hidden="true">{Array.from({ length: 30 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 7) * 0.35}s` }} />)}</div>;
 }
@@ -547,7 +559,9 @@ export default function Home() {
   return (
     <main className="site">
       <Shapes />
+      <div className="pattern" aria-hidden="true" />
       <div className="glitter" aria-hidden="true" />
+      <LookSwitch />
       <Snow />
       <header className="top">
         <a href="#home" className="logo">Maarch<span className="gold sub">27</span></a>
