@@ -42,7 +42,7 @@ FormSubmit emails an "Activate Form" button to that address: click it once.
 - Recommended, no activation: get a free key at https://web3forms.com (enter your email, the key arrives by mail), then in Vercel > Project > Settings > Environment Variables add `NEXT_PUBLIC_WEB3FORMS_KEY` = your key, and Redeploy.
 
 ## Christmas look
-All Christmas styling is one block in `globals.css` ("CHRISTMAS 2026"). Delete that block, the `<Snow />`, `<Lights />` and `glitter` lines in `app/page.tsx` to go back to the ivory look.
+Black cherry and gold. The styling is the "CHRISTMAS 2026" and "LOOK" blocks in `globals.css`. Delete both blocks plus the `<Snow />`, `<Lights />`, `pattern` and `glitter` lines in `app/page.tsx` to go back to the ivory look.
 Posts tagged `xmas: true` in the `reels` list appear in "The Christmas edit" and the Christmas tab.
 
 ## Booking and paid calls
