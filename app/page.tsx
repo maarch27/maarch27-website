@@ -139,7 +139,7 @@ const brands: [string, string][] = [
   ["Shein", "shein"], ["Pepper Mayo", "pepper-mayo"], ["Italo Jewelry", "italo-jewelry"], ["JW Pei", "jw-pei"], ["Von Dutch", "von-dutch"], ["Bob and Brad", "bob-and-brad"],
   ["Totwoo", "totwoo"], ["Pascal", "pascal"], ["Doogee", "doogee"], ["Blackview", "blackview"], ["Perfect Corset", "perfect-corset"],
 ];
-const wordBrands = ["StyleKorean", "StyleWe", "Franco Sarto", "Dossier", "AUPEN", "Tribit", "Pixelpure"];
+const wordBrands = ["StyleKorean", "StyleWe", "Franco Sarto", "Dossier", "AUPEN", "Tribit", "Pixelpure", "Aulumu", "CalBye", "YesStyle", "Glow Recipe"];
 const tickerA = brands.slice(0, 12).map((b) => b[0]);
 const tickerB = brands.slice(12).map((b) => b[0]);
 const shapeCycle = ["scallop", "squircle", "arch", "blob"] as const;
@@ -273,10 +273,10 @@ function StickyCta() {
 }
 
 /* Brands as baubles on a drawn fir: soft green with a gold outline and gold garlands. Designed at 390px wide, scaled to fit. */
-const FIR_W = 390, FIR_D = 60, FIR_RH = 54, FIR_TOP = 70;
-const FIR_PLAN = [1, 2, 3, 4, 5, 5, 5, 3, 2];
+const FIR_W = 390, FIR_D = 57, FIR_RH = 54, FIR_TOP = 70;
+const FIR_PLAN = [1, 2, 3, 4, 5, 6, 6, 4, 3];
 const FIR_H = FIR_TOP + FIR_PLAN.length * FIR_RH + 40;
-const firHalf = (y: number) => 26 + (FIR_W / 2 - 40) * Math.pow((y - FIR_TOP + 20) / (FIR_H - FIR_TOP - 30), 0.85);
+const firHalf = (y: number) => 26 + (FIR_W / 2 - 22) * Math.pow((y - FIR_TOP + 20) / (FIR_H - FIR_TOP - 30), 0.6);
 function BrandTree({ items }: { items: [string, string | null][] }) {
   const [s, setS] = useState(1);
   useEffect(() => {
@@ -312,8 +312,8 @@ function BrandTree({ items }: { items: [string, string | null][] }) {
           const i = k++;
           const x = cx - (n * FIR_D + (n - 1) * 3) / 2 + j * (FIR_D + 3);
           return (
-            <span key={name} className={`orn ball ${colors[(i * 3 + ri) % colors.length]}`} title={name} style={{ ["--d" as string]: `${FIR_D}px`, ["--sw" as string]: `${(i % 7) * -0.7}s`, left: x, top: FIR_TOP + ri * FIR_RH + 10 }}>
-              <span className="cap" aria-hidden="true" />
+            <span key={name} className={`orn ${ri === FIR_PLAN.length - 1 ? "gift" : "ball"} ${colors[(i * 3 + ri) % colors.length]}`} title={name} style={{ ["--d" as string]: `${FIR_D}px`, ["--sw" as string]: `${(i % 7) * -0.7}s`, left: x, top: FIR_TOP + ri * FIR_RH + 10 }}>
+              {ri !== FIR_PLAN.length - 1 && <span className="cap" aria-hidden="true" />}
               <span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span>
             </span>
           );

@@ -821,3 +821,6 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .fir-gifts .xg3{width:46px;height:34px;background:linear-gradient(#2b8a60,#134a33)}
 .fir-gifts .xg4{width:36px;height:44px;background:linear-gradient(#fbf1da,#e0c98f)}
 @media(prefers-reduced-motion:reduce){.fir-in .orn,.fir-gl,.fir-star{animation:none}}
+.fir-in .orn.gift{border-radius:9px;border:2px solid rgba(246,220,160,.9);animation:none}
+.fir-in .orn.gift .disc{border-radius:7px;width:68%;aspect-ratio:1}
+.fir-in .orn.gift .disc em{font-size:.5rem}
