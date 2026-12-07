@@ -261,6 +261,17 @@ function Shapes() {
    CHRISTMAS DECOR: falling golden snow + a string of lights under the header
    --------------------------------------------------------------------- */
 /* Golden sparkles that follow the cursor (desktop only, light touch) */
+/* Sticky "Book a call" pill that appears after the first screen */
+function StickyCta() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const f = () => setShow(window.scrollY > 700 && !document.getElementById("book")?.matches(":hover"));
+    f(); window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  return <a href="#book" className={`sticky-cta${show ? " on" : ""}`} aria-hidden={!show} tabIndex={show ? 0 : -1}><i aria-hidden="true">✦</i> Limited holiday spots <span>·</span> Book a call</a>;
+}
+
 function Sparkles() {
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia("(hover:hover)").matches) return;
@@ -624,6 +635,7 @@ export default function Home() {
       <div className="pattern" aria-hidden="true" />
       <div className="glitter" aria-hidden="true" />
       <Sparkles />
+      <StickyCta />
       <Snow />
       <header className="top">
         <a href="#home" className="logo">Maarch<span className="gold sub">27</span></a>
@@ -656,7 +668,7 @@ export default function Home() {
         <ul className="garland">{[...brands.map(([n, f]) => [n, f] as [string, string | null]), ...wordBrands.map((n) => [n, null] as [string, string | null])].map(([name, file], i) => (
           <li key={name} className="rv" style={{ ["--len" as string]: `${[18, 54, 30, 70, 40, 12, 60, 26][i % 8]}px`, ["--sw" as string]: `${(i % 5) * -0.7}s` }}>
             <span className="cord" aria-hidden="true" />
-            <span className={`bauble ${["red", "gold", "red", "gold", "red", "green"][i % 6]}`}><span className="cap" aria-hidden="true" /><span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span></span>
+            <span className={`bauble ${["red", "gold", "cream", "red", "gold", "red", "gold", "green"][i % 8]} ${["round", "drop", "round", "oval", "round", "drop", "oval"][i % 7]}`}><span className="cap" aria-hidden="true" /><span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span></span>
           </li>
         ))}</ul>
       </section>
