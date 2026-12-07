@@ -303,7 +303,7 @@ function BrandTree({ items }: { items: [string, string | null][] }) {
     <div className="fir" style={{ height: (FIR_H + 90) * s }}>
       <div className="fir-in" style={{ width: FIR_W, height: FIR_H + 90, transform: `scale(${s})` }}>
         <svg width={FIR_W} height={FIR_H + 20} aria-hidden="true">
-          <defs><linearGradient id="firg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3aa874" stopOpacity=".10" /><stop offset="1" stopColor="#1f6e4c" stopOpacity=".18" /></linearGradient></defs>
+          <defs><linearGradient id="firg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity=".55" /><stop offset="1" stopColor="#fff8e6" stopOpacity=".35" /></linearGradient></defs>
           {layers.map((d, i) => <path key={i} d={d} fill="url(#firg)" stroke="#1f7a52" strokeWidth="2.6" strokeLinejoin="round" />)}
           {Array.from({ length: 7 }, (_, i) => { const y = FIR_TOP + (i + 1) * 52, w = firHalf(y) - 6; return <path key={i} className="fir-gl" d={`M${cx - w},${y} Q${cx},${y + 34} ${cx + w},${y}`} fill="none" stroke="#f1d27a" strokeWidth="2.5" strokeDasharray="1 7" strokeLinecap="round" />; })}
         </svg>
