@@ -824,3 +824,10 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .fir-in .orn.gift{border-radius:9px;border:2px solid rgba(246,220,160,.9);animation:none}
 .fir-in .orn.gift .disc{border-radius:7px;width:68%;aspect-ratio:1}
 .fir-in .orn.gift .disc em{font-size:.5rem}
+/* Only baubles in a tree shape: bigger logos */
+.fir-in .orn .disc{width:92%}
+.fir-in .orn .disc img{width:98%;height:98%}
+.fir-in .orn .disc em{font-size:.62rem}
+.fir-in .orn.gift .disc{width:78%}
+.fir-in .orn.gift .disc em{font-size:.5rem}
+.fir-star{top:-14px}
