@@ -861,3 +861,17 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .fir-tier{position:absolute;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(74,170,120,.38),rgba(31,110,76,.55));filter:blur(3px);pointer-events:none}
 .fir-trunk{position:absolute;left:50%;width:56px;height:56px;margin-left:-28px;background:linear-gradient(90deg,#6b3a1d,#8a5530,#6b3a1d);border-radius:3px 3px 8px 8px;z-index:0}
 .fir-slot{width:70px;height:70px}
+
+/* Lights switch on in a wave (top to bottom), tap the star to toggle */
+.fir-bulb{opacity:.22;box-shadow:none;animation:none;transition:opacity .4s,box-shadow .4s}
+.fir.lit .fir-bulb{opacity:1;box-shadow:0 0 9px 3px currentColor;animation:bulbon .5s both,twinkle 1.6s ease-in-out .6s infinite alternate;animation-delay:calc(var(--n)*38ms),calc(var(--n)*38ms + .6s)}
+@keyframes bulbon{0%{opacity:.2;transform:scale(.5)}60%{opacity:1;transform:scale(1.9)}100%{transform:scale(1)}}
+.fir-glow{opacity:.25;transition:opacity 1.6s}
+.fir.lit .fir-glow{opacity:1}
+.fir.lit .fir-slot .orn{box-shadow:0 0 18px -2px rgba(255,214,120,.55),0 8px 12px -6px rgba(20,30,10,.5)}
+.fir-slot .orn{transition:box-shadow 1.2s}
+button.fir-star{background:none;border:0;padding:0;cursor:pointer;left:50%;right:auto;width:80px;margin-left:-40px;filter:grayscale(.7) brightness(.9);transition:filter .6s}
+.fir.lit button.fir-star{filter:none}
+button.fir-star:focus-visible{outline:2px solid #c9a03a;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.fir.lit .fir-bulb{animation:none}}
+.fir-hint{text-align:center;font:italic .9rem var(--serif);color:#a07a1c;margin:6px 0 0}

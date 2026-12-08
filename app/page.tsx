@@ -284,7 +284,9 @@ const BULB = ["#ff5a6e", "#ffd96b", "#5fe0a0", "#fff4d0", "#ff8fa0"];
 function BrandTree({ items }: { items: [string, string | null][] }) {
   const [s, setS] = useState(1);
   const [on, setOn] = useState(false);
+  const [lit, setLit] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (!on) return; const t = setTimeout(() => setLit(true), 2200); return () => clearTimeout(t); }, [on]);
   useEffect(() => {
     const f = () => setS(Math.min(1.6, (window.innerWidth - 24) / FIR_W));
     f(); window.addEventListener("resize", f);
@@ -302,13 +304,14 @@ function BrandTree({ items }: { items: [string, string | null][] }) {
   });
   let k = 0;
   return (
-    <div ref={ref} className={`fir${on ? " on" : ""}`} style={{ height: FIR_H * s }}>
+    <>
+    <div ref={ref} className={`fir${on ? " on" : ""}${lit ? " lit" : ""}`} style={{ height: FIR_H * s }}>
       <div className="fir-in" style={{ width: FIR_W, height: FIR_H, transform: `scale(${s})` }}>
         <span className="fir-glow" aria-hidden="true" />
         {FIR_TIERS.map(([a, b], t) => { const mx = Math.max(...FIR_PLAN.slice(a, b)); const w = mx * (FIR_D + 4) + 26; return <span key={t} className="fir-tier" aria-hidden="true" style={{ left: cx - w / 2, top: firY(a) - 12, width: w, height: (b - a) * FIR_RH + 40 }} />; })}
         {Array.from({ length: 16 }, (_, i) => <i key={i} className="fir-snow" aria-hidden="true" style={{ left: (i * 61) % FIR_W, animationDelay: `${(i % 8) * -1.1}s`, animationDuration: `${7 + (i % 5)}s`, width: 3 + (i % 3), height: 3 + (i % 3) }} />)}
-        {bulbs.map((b, i) => <i key={i} className="fir-bulb" aria-hidden="true" style={{ left: b.x, top: b.y, background: b.c, color: b.c, animationDelay: `${b.d}s` }} />)}
-        <span className="fir-star" aria-hidden="true">★</span>
+        {bulbs.map((b, i) => <i key={i} className="fir-bulb" aria-hidden="true" style={{ left: b.x, top: b.y, background: b.c, color: b.c, ["--n" as string]: i }} />)}
+        <button type="button" className="fir-star" aria-label={lit ? "Turn the tree lights off" : "Turn the tree lights on"} aria-pressed={lit} onClick={() => setLit((v) => !v)}>★</button>
         {FIR_PLAN.map((n, ri) => items.slice(k, k + n).map(([name, file], j) => {
           const i = k++;
           const gift = ri >= FIR_TREE_ROWS;
@@ -325,6 +328,8 @@ function BrandTree({ items }: { items: [string, string | null][] }) {
         <span className="fir-trunk" aria-hidden="true" style={{ top: firY(FIR_TREE_ROWS) - FIR_TRUNK - 6 }} />
       </div>
     </div>
+    <p className="fir-hint">{lit ? "Tap the star to turn the lights off" : "Tap the star to light up the tree"}</p>
+    </>
   );
 }
 
