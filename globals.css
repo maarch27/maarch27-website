@@ -856,3 +856,8 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .fir-base .b4{width:50px;height:40px;background:linear-gradient(#8a1830,#4a0817)}
 .fir-base .b5{width:44px;height:56px;background:linear-gradient(#fbf1da,#e0c98f)}
 @media(prefers-reduced-motion:reduce){.fir-slot{opacity:1;transform:none;animation:none!important}.fir-bulb,.fir-snow,.fir-star,.fir-slot .orn::after{animation:none}}
+
+/* stepped fir tiers (soft green glow behind the baubles) + trunk */
+.fir-tier{position:absolute;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(74,170,120,.38),rgba(31,110,76,.55));filter:blur(3px);pointer-events:none}
+.fir-trunk{position:absolute;left:50%;width:56px;height:56px;margin-left:-28px;background:linear-gradient(90deg,#6b3a1d,#8a5530,#6b3a1d);border-radius:3px 3px 8px 8px;z-index:0}
+.fir-slot{width:70px;height:70px}

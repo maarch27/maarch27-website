@@ -274,9 +274,12 @@ function StickyCta() {
 
 /* Brands as baubles arranged in a tree shape (no drawn tree): logos fill the baubles, bottom rows are gift boxes,
    twinkling lights hang between rows, snow falls, the star glows. Designed at 390px wide, scaled to fit. */
-const FIR_W = 390, FIR_D = 68, FIR_RH = 62, FIR_TOP = 70;
-const FIR_PLAN = [1, 2, 3, 4, 5, 5, 5, 4, 3, 2];
-const FIR_H = FIR_TOP + FIR_PLAN.length * FIR_RH + 96;
+const FIR_W = 390, FIR_D = 70, FIR_RH = 58, FIR_TOP = 70;
+const FIR_PLAN = [1, 2, 3, 2, 3, 4, 3, 4, 5, 4, 3]; // three stepped tiers like a fir, then gift boxes under it
+const FIR_TREE_ROWS = 9, FIR_TRUNK = 46;
+const FIR_TIERS: [number, number][] = [[0, 3], [3, 6], [6, 9]];
+const firY = (ri: number) => FIR_TOP + ri * FIR_RH + (ri >= FIR_TREE_ROWS ? FIR_TRUNK : 0);
+const FIR_H = firY(FIR_PLAN.length) + 70;
 const BULB = ["#ff5a6e", "#ffd96b", "#5fe0a0", "#fff4d0", "#ff8fa0"];
 function BrandTree({ items }: { items: [string, string | null][] }) {
   const [s, setS] = useState(1);
@@ -293,24 +296,25 @@ function BrandTree({ items }: { items: [string, string | null][] }) {
   const cx = FIR_W / 2;
   const bulbs: { x: number; y: number; c: string; d: number }[] = [];
   FIR_PLAN.forEach((n, ri) => {
-    if (ri === 0) return;
+    if (ri === 0 || ri >= FIR_TREE_ROWS) return;
     const w = (n * (FIR_D + 4)) / 2 + 6;
-    for (let t = 0; t <= 8; t++) bulbs.push({ x: cx - w + (2 * w * t) / 8, y: FIR_TOP + ri * FIR_RH - 8 + 9 * Math.sin((Math.PI * t) / 8), c: BULB[(t + ri) % BULB.length], d: ((t * 7 + ri * 3) % 10) * 0.25 });
+    for (let t = 0; t <= 8; t++) bulbs.push({ x: cx - w + (2 * w * t) / 8, y: firY(ri) - 8 + 9 * Math.sin((Math.PI * t) / 8), c: BULB[(t + ri) % BULB.length], d: ((t * 7 + ri * 3) % 10) * 0.25 });
   });
   let k = 0;
   return (
     <div ref={ref} className={`fir${on ? " on" : ""}`} style={{ height: FIR_H * s }}>
       <div className="fir-in" style={{ width: FIR_W, height: FIR_H, transform: `scale(${s})` }}>
         <span className="fir-glow" aria-hidden="true" />
+        {FIR_TIERS.map(([a, b], t) => { const mx = Math.max(...FIR_PLAN.slice(a, b)); const w = mx * (FIR_D + 4) + 26; return <span key={t} className="fir-tier" aria-hidden="true" style={{ left: cx - w / 2, top: firY(a) - 12, width: w, height: (b - a) * FIR_RH + 40 }} />; })}
         {Array.from({ length: 16 }, (_, i) => <i key={i} className="fir-snow" aria-hidden="true" style={{ left: (i * 61) % FIR_W, animationDelay: `${(i % 8) * -1.1}s`, animationDuration: `${7 + (i % 5)}s`, width: 3 + (i % 3), height: 3 + (i % 3) }} />)}
         {bulbs.map((b, i) => <i key={i} className="fir-bulb" aria-hidden="true" style={{ left: b.x, top: b.y, background: b.c, color: b.c, animationDelay: `${b.d}s` }} />)}
         <span className="fir-star" aria-hidden="true">★</span>
         {FIR_PLAN.map((n, ri) => items.slice(k, k + n).map(([name, file], j) => {
           const i = k++;
-          const gift = ri >= FIR_PLAN.length - 2;
+          const gift = ri >= FIR_TREE_ROWS;
           const x = cx - (n * FIR_D + (n - 1) * 4) / 2 + j * (FIR_D + 4);
           return (
-            <span key={name} className="fir-slot" style={{ left: x, top: FIR_TOP + ri * FIR_RH, ["--i" as string]: i }}>
+            <span key={name} className="fir-slot" style={{ left: x, top: firY(ri), ["--i" as string]: i }}>
               <span className={`orn ${gift ? "gift" : "ball"} ${colors[(i * 3 + ri) % colors.length]}`} title={name} style={{ ["--d" as string]: `${FIR_D}px`, ["--sw" as string]: `${(i % 7) * -0.7}s` }}>
                 {!gift && <span className="cap" aria-hidden="true" />}
                 <span className="disc">{file ? <Img src={`/brands/${file}.png`} alt={name} /> : <em>{name}</em>}</span>
@@ -318,9 +322,7 @@ function BrandTree({ items }: { items: [string, string | null][] }) {
             </span>
           );
         }))}
-        <span className="fir-base" aria-hidden="true" style={{ top: FIR_TOP + FIR_PLAN.length * FIR_RH + 8 }}>
-          <i className="b1" /><i className="b2" /><i className="b3" /><i className="b4" /><i className="b5" />
-        </span>
+        <span className="fir-trunk" aria-hidden="true" style={{ top: firY(FIR_TREE_ROWS) - FIR_TRUNK - 6 }} />
       </div>
     </div>
   );
