@@ -275,9 +275,7 @@ form .btn{justify-self:start;cursor:pointer}
 .modal .prev{left:6px}.modal .next{right:6px}
 .frame{display:flex;flex-direction:column;gap:12px;align-items:center}
 .frame iframe{width:min(400px,92vw);height:min(720px,80vh);border:0;border-radius:14px;background:#fff}
-.frame a{color:var(--gold-l);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--gold)}
-
-@media(max-width:960px){
+.frame a{color:var(--gold-l);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--gold)}@media(max-width:960px){
   .top nav{display:none}
   .hero{display:flex;flex-direction:column;min-height:auto}
   .hero-img{position:relative;inset:auto;width:100%;max-width:none;height:auto;aspect-ratio:3/4;order:-1;flex:none}
@@ -337,9 +335,7 @@ html.js .gal .g.rv{transform:translateY(26px) scale(.97)}html.js .gal .g.rv.in{t
 /* process line draws in */
 .process ol{position:relative}
 .process ol::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .3s;z-index:-1}
-.process.in ol::before{transform:scaleX(1)}
-@media(max-width:760px){.rates{grid-template-columns:1fr}.process ol::before{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.js .rv{opacity:1;transform:none}.prog{display:none}.film{overflow-x:auto}}
+.process.in ol::before{transform:scaleX(1)}@media(max-width:760px){.rates{grid-template-columns:1fr}.process ol::before{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.js .rv{opacity:1;transform:none}.prog{display:none}.film{overflow-x:auto}}
 
 /* more about me */
 .me{background:linear-gradient(180deg,var(--ivory),var(--cream))}
@@ -350,19 +346,16 @@ html.js .gal .g.rv{transform:translateY(26px) scale(.97)}html.js .gal .g.rv.in{t
 .me-list li:last-child{border-bottom:0}
 .me-n{font-family:var(--serif);font-size:1.6rem;color:var(--gold);min-width:2.2rem}
 .me-list h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--bur-d);margin-bottom:6px}
-.me-list p{color:#5d3a3d}
-@media(max-width:960px){.me-in{grid-template-columns:1fr}.me-intro{max-width:none}}
+.me-list p{color:#5d3a3d}@media(max-width:960px){.me-in{grid-template-columns:1fr}.me-intro{max-width:none}}
 
 .vs-wrap{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(20px,3vw,44px);align-items:center}
 .vs-photos{display:grid;gap:16px}
 .vs-photos img{width:100%;object-fit:cover;display:block}
 .vs-photos>:first-child{clip-path:url(#sh-arch);aspect-ratio:3/4}
-.vs-photos>:last-child{clip-path:url(#sh-squircle);aspect-ratio:1}
-@media(max-width:960px){.vs-wrap{grid-template-columns:1fr}.vs-photos{grid-template-columns:1fr 1fr}.vs-photos>:first-child,.vs-photos>:last-child{aspect-ratio:3/4}}
+.vs-photos>:last-child{clip-path:url(#sh-squircle);aspect-ratio:1}@media(max-width:960px){.vs-wrap{grid-template-columns:1fr}.vs-photos{grid-template-columns:1fr 1fr}.vs-photos>:first-child,.vs-photos>:last-child{aspect-ratio:3/4}}
 
 .avail{max-width:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 16px;border:1px solid var(--gold-l);border-radius:40px;background:rgba(252,248,239,.7);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bur);backdrop-filter:blur(4px)}
-.avail i{color:var(--gold);font-style:normal}.avail span{color:var(--gold)}
-@media(max-width:560px){.avail{white-space:normal;font-size:.62rem;letter-spacing:.1em;line-height:1.5}}
+.avail i{color:var(--gold);font-style:normal}.avail span{color:var(--gold)}@media(max-width:560px){.avail{white-space:normal;font-size:.62rem;letter-spacing:.1em;line-height:1.5}}
 
 /* more about me photo: leaf shape with a gold offset outline */
 .me-photo{position:relative;margin-top:34px;max-width:340px}
@@ -450,8 +443,7 @@ body{background:#fff9ec}
 .hero .btn:not(.line){background:linear-gradient(100deg,#c9a24c,#f4e0a2 50%,#c9a24c);color:var(--bur-d);border-color:#f4e0a2}
 .hero .btn.line{color:#fff4dc;border-color:var(--gold)}.hero .btn.line:hover{background:var(--gold);color:var(--bur-d)}
 .xm-badge{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 18px;border-radius:40px;background:linear-gradient(100deg,#c9a24c,#f4e0a2 50%,#c9a24c);color:var(--bur-d);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid #fff1c4;font-weight:500}
-.xm-badge i{font-style:normal}.xm-badge span{opacity:.7}
-@media(max-width:560px){.xm-badge{font-size:.62rem;letter-spacing:.1em;padding:7px 14px}}
+.xm-badge i{font-style:normal}.xm-badge span{opacity:.7}@media(max-width:560px){.xm-badge{font-size:.62rem;letter-spacing:.1em;padding:7px 14px}}
 .marquee{background:linear-gradient(#3a0711,#4a0817)}
 
 /* the Christmas edit: red, with gift-tag ribbons */
@@ -524,12 +516,7 @@ body{background:#fff9ec}
 .bk-star{font-size:1.6rem;color:var(--gold-l)}
 .bk-done .btn{margin-top:10px}
 .bk-ics{margin-top:12px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;color:var(--gold-l)}
-.bk-alt{text-align:center;margin:34px auto 0;color:var(--bur-l)}.bk-alt a{text-decoration:underline;color:var(--bur)}
-@media(max-width:960px){.bk{grid-template-columns:1fr}.bk-side{position:static}}
-@media(max-width:560px){.bk-cal,.bk-side{padding:20px 16px}.bk-grid{gap:4px}.bk-d{min-height:42px;border-radius:12px}.bk-d b{font-size:1rem}.bk-d i{font-size:.46rem;letter-spacing:.02em}.bk-steps{font-size:.62rem;letter-spacing:.08em}.xm-cta{padding:22px}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}.lights i{animation:none}.glitter::before,.glitter::after{animation:none;opacity:.5}}
-
-@media(max-width:560px){.xm-grid{grid-template-columns:1fr 1fr;gap:12px}.xm-grid .tile::after{right:12px;width:20px;height:44px}.rtitle{font-size:1.1rem}}
+.bk-alt{text-align:center;margin:34px auto 0;color:var(--bur-l)}.bk-alt a{text-decoration:underline;color:var(--bur)}@media(max-width:960px){.bk{grid-template-columns:1fr}.bk-side{position:static}}@media(max-width:560px){.bk-cal,.bk-side{padding:20px 16px}.bk-grid{gap:4px}.bk-d{min-height:42px;border-radius:12px}.bk-d b{font-size:1rem}.bk-d i{font-size:.46rem;letter-spacing:.02em}.bk-steps{font-size:.62rem;letter-spacing:.08em}.xm-cta{padding:22px}}@media(prefers-reduced-motion:reduce){.snow{display:none}.lights i{animation:none}.glitter::before,.glitter::after{animation:none;opacity:.5}}@media(max-width:560px){.xm-grid{grid-template-columns:1fr 1fr;gap:12px}.xm-grid .tile::after{right:12px;width:20px;height:44px}.rtitle{font-size:1.1rem}}
 
 /* =====================================================================
    LOOK: black cherry and gold (set by data-look="3" in app/layout.tsx)
@@ -588,9 +575,7 @@ html[data-look="3"] .why{background:linear-gradient(#fffaf0,#f7ead0 60%,#fffaf0)
 .door.gold-door small{font-family:var(--sans,inherit);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase}
 .adv-sub{font-family:var(--serif);font-style:italic;font-weight:400;color:#ffeccb;font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 18px}
 @keyframes pop{0%{transform:scale(.8) rotateY(90deg)}100%{transform:none}}
-@keyframes glowpulse{50%{box-shadow:0 0 36px rgba(241,220,160,.95)}}
-@media(max-width:720px){.adv{grid-template-columns:repeat(5,1fr);gap:8px;padding:10px}}
-@media(max-width:420px){.adv{grid-template-columns:repeat(4,1fr)}}
+@keyframes glowpulse{50%{box-shadow:0 0 36px rgba(241,220,160,.95)}}@media(max-width:720px){.adv{grid-template-columns:repeat(5,1fr);gap:8px;padding:10px}}@media(max-width:420px){.adv{grid-template-columns:repeat(4,1fr)}}
 .door .rcover{display:block}.door .rcover .rtag,.door .rcover .rtitle{display:none}
 
 .door.peek::after{content:"";position:absolute;inset:0;background:rgba(40,8,16,.55)}.door.peek b{z-index:3}
@@ -606,8 +591,7 @@ html[data-look="3"] .xmas>.head h2{font-size:clamp(3rem,6vw,5.6rem);line-height:
 html[data-look="3"] .xmas>.adv{grid-column:2;grid-row:1;margin:0}
 html[data-look="3"] .xmas>.adv-sub,html[data-look="3"] .xmas>.mosaic,html[data-look="3"] .xmas>.xm-cta{grid-column:1/-1}
 html[data-look="3"] .xmas>.adv-sub{margin-top:30px}
-html[data-look="3"] .door.gold-door{background:linear-gradient(160deg,#f6dca0,#d4af5a)}
-@media(max-width:900px){html[data-look="3"] .xmas{display:block}html[data-look="3"] .xmas>.head{margin-bottom:28px}}
+html[data-look="3"] .door.gold-door{background:linear-gradient(160deg,#f6dca0,#d4af5a)}@media(max-width:900px){html[data-look="3"] .xmas{display:block}html[data-look="3"] .xmas>.head{margin-bottom:28px}}
 /* light green sections */
 html[data-look="3"] .trusted{background:linear-gradient(#e6eed8,#d9e6c6)}
 html[data-look="3"] .about{background:#eef3e2}
@@ -632,21 +616,13 @@ html[data-look="3"] .marquee{background:#3a0a15}
 .door .gift{position:absolute;top:6px;right:8px;font-style:normal;font-size:1rem;z-index:2}
 .door.gold-door{position:relative}
 .door.peek{cursor:default}
-html[data-look="3"] .xmas.first .head{align-self:center}
-@media(max-width:900px){.xmas.first{padding-top:110px;min-height:0}}
-
-/* ===== Brands: a hanging ornament garland ===== */
-.garland{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:34px 26px;padding:34px 0 10px;margin:0;position:relative}
-.garland::before{content:"";position:absolute;left:-2%;right:-2%;top:0;height:3px;background:linear-gradient(90deg,transparent,#c9a24c 8%,#f4e0a2 50%,#c9a24c 92%,transparent);border-radius:3px}
-.garland li{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway 5.5s ease-in-out infinite;animation-delay:var(--sw,0s)}
+html[data-look="3"] .xmas.first .head{align-self:center}@media(max-width:900px){.xmas.first{padding-top:110px;min-height:0}}
 .garland .cord{width:1.5px;height:calc(14px + var(--len,30px));background:linear-gradient(#c9a24c,#e8cd84)}
 .garland .bauble{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#fff,#fbf6e6 60%,#efe3c2);border:2px solid #d4af5a;box-shadow:0 12px 22px -10px rgba(60,20,10,.45),inset 0 -8px 14px rgba(212,175,90,.28);overflow:visible}
 .garland .bauble .cap{position:absolute;top:-9px;left:50%;width:18px;height:11px;margin-left:-9px;border-radius:4px 4px 2px 2px;background:linear-gradient(#f6dca0,#b8913f)}
 .garland .bauble img{width:62%;height:62%;object-fit:contain;border-radius:0}
 .garland .bauble em{font:italic .92rem/1.15 var(--serif);color:#7a1228;text-align:center;padding:0 10px}
-@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
-@media(prefers-reduced-motion:reduce){.garland li{animation:none}}
-@media(max-width:560px){.garland{gap:26px 14px}.garland .bauble{width:78px;height:78px}}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}@media(max-width:560px){.garland .bauble{width:78px;height:78px}}
 .door .gift{top:4px;right:5px;font-size:.8rem}
 .door.gold-door small{padding:0 4px;text-align:center;line-height:1.2}
 .xmas.first .actions .btn{white-space:nowrap}
@@ -669,7 +645,6 @@ html[data-look="3"] .trusted .no{color:var(--gold-l)}
 .garland .bauble .disc{width:70%;height:70%;border-radius:50%;background:#fffaf0;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(212,175,90,.7)}
 .garland .bauble .disc img{width:72%;height:72%;object-fit:contain}
 .garland .bauble .disc em{font:italic .78rem/1.1 var(--serif);color:#7a1228;padding:0 4px;text-align:center}
-.garland::before{background:linear-gradient(90deg,transparent,#c9a24c 8%,#f4e0a2 50%,#c9a24c 92%,transparent)}
 .garland .cord{background:linear-gradient(#f1dca0,#c9a24c)}
 
 /* ===== Warm beige brands band + varied ornaments + sticky CTA ===== */
@@ -687,16 +662,13 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .garland .bauble.cream{background:radial-gradient(circle at 30% 24%,#ffffff 0,#fbf1da 40%,#e8d4a0);box-shadow:0 12px 22px -10px rgba(90,40,20,.5),inset 0 0 0 3px #d4af5a}
 .garland .bauble.green{background:radial-gradient(circle at 30% 24%,#7bc79a 0,#2f8a62 40%,#14513a)}
 .garland .bauble::before{content:"";position:absolute;top:12%;left:18%;width:22%;height:14%;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(1px);transform:rotate(-30deg);animation:glint 4.5s ease-in-out infinite}
-.garland li:nth-child(3n)::before{animation-delay:1.4s}
 .garland .bauble .disc{width:62%;height:auto;aspect-ratio:1;border-radius:50%;margin-top:6%}
 .garland .bauble.oval .disc,.garland .bauble.drop .disc{margin-top:14%}
 @keyframes glint{0%,100%{opacity:.35}50%{opacity:.95}}
-.garland::after{content:"";position:absolute;left:0;right:0;top:-4px;height:10px;background:radial-gradient(circle,#ffd77a 0 2.5px,transparent 3.5px) 0 0/44px 10px repeat-x;animation:lights 2.2s steps(2) infinite;filter:drop-shadow(0 0 4px #ffcf5a);pointer-events:none}
 @keyframes lights{50%{opacity:.35}}
 .sticky-cta{position:fixed;z-index:60;left:50%;bottom:16px;transform:translate(-50%,90px);opacity:0;pointer-events:none;padding:13px 24px;border-radius:40px;background:linear-gradient(100deg,#d4af5a,#f6dca0 50%,#d4af5a);color:#4a0817;font:600 .72rem/1 var(--sans,Inter,sans-serif);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:0 14px 30px -10px rgba(40,5,12,.7);transition:transform .45s,opacity .45s;white-space:nowrap}
 .sticky-cta.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-.sticky-cta span{margin:0 6px}
-@media(prefers-reduced-motion:reduce){.garland::after,.garland .bauble::before{animation:none}}
+.sticky-cta span{margin:0 6px}@media(prefers-reduced-motion:reduce){.garland::after,.garland .bauble::before{animation:none}}
 .garland .bauble .disc em{font-size:.64rem;line-height:1.05;padding:0 2px;word-break:keep-all}
 
 /* ornaments: classic round baubles in three sizes (no egg shapes) */
@@ -707,7 +679,6 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .garland .bauble .disc{margin-top:0}
 .garland .bauble.band::after{content:"";position:absolute;left:0;right:0;top:50%;height:16%;transform:translateY(-50%);background:linear-gradient(rgba(255,255,255,.0),rgba(246,220,160,.9) 20%,rgba(246,220,160,.9) 80%,rgba(255,255,255,0));border-radius:0;z-index:0;opacity:.85;clip-path:circle(50%)}
 .garland .bauble .disc{position:relative;z-index:1}
-.garland li{margin:0 2px}
 .garland .bauble.s{width:82px;height:82px}
 .garland .bauble.m{width:94px;height:94px}
 .garland .bauble.l{width:106px;height:106px}
@@ -716,12 +687,7 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 
 /* ===== Brands as a Christmas tree ===== */
 .tree{position:relative;max-width:860px;margin:30px auto 0;padding:84px 0 70px}
-.tree-star{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:76px;line-height:1;color:#f1c84a;text-shadow:0 0 22px rgba(255,205,80,.9),0 0 50px rgba(255,205,80,.5);animation:starpulse 2.6s ease-in-out infinite;z-index:3}
 @keyframes starpulse{50%{transform:translateX(-50%) scale(1.08);text-shadow:0 0 34px rgba(255,215,100,1),0 0 70px rgba(255,205,80,.7)}}
-.tree-body{position:absolute;left:0;right:0;top:56px;bottom:56px;clip-path:polygon(50% 0,100% 100%,0 100%);background:radial-gradient(60% 60% at 50% 30%,#3c9a68,#1f6e4c 55%,#134a33);filter:drop-shadow(0 20px 20px rgba(40,70,30,.35))}
-.tree-body::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(246,220,160,.55) 46px 49px);opacity:.55}
-.tree-trunk{position:absolute;left:50%;bottom:0;width:70px;height:62px;margin-left:-35px;background:linear-gradient(90deg,#6b3a1d,#8a5530,#6b3a1d);border-radius:4px 4px 8px 8px;z-index:0}
-.tree-row{position:relative;z-index:2;display:flex;justify-content:center;gap:8px;margin-bottom:-6px}
 .orn{--d:94px;position:relative;width:var(--d);height:var(--d);display:grid;place-items:center;flex:none;animation:sway 5.5s ease-in-out infinite;animation-delay:var(--sw,0s);transform-origin:top center;box-shadow:0 10px 18px -8px rgba(20,30,10,.6)}
 .orn.ball{border-radius:50%;border:2px solid rgba(246,220,160,.9)}
 .orn.ball .cap{position:absolute;top:-9px;left:50%;width:16px;height:10px;margin-left:-8px;border-radius:4px 4px 2px 2px;background:linear-gradient(#f6dca0,#b8913f)}
@@ -736,69 +702,18 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .orn.gift{border-radius:10px;border:2px solid rgba(246,220,160,.9)}
 .orn.gift::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14%;margin-left:-7%;background:linear-gradient(90deg,#e8c872,#fff0b8,#e8c872)}
 .orn.gift::after{content:"";position:absolute;top:50%;left:0;right:0;height:14%;margin-top:-7%;background:linear-gradient(#e8c872,#fff0b8,#e8c872)}
-.orn.gift .disc{border-radius:10px;width:66%}
-@media(max-width:700px){.orn{--d:calc((100vw - 56px)/5.2)}.tree{padding-top:70px}.tree-star{font-size:58px}.orn .disc em{font-size:.6rem}}
-@media(prefers-reduced-motion:reduce){.orn,.orn.ball::before,.tree-star{animation:none}}
-@media(max-width:700px){
+.orn.gift .disc{border-radius:10px;width:66%}@media(max-width:700px){.orn{--d:calc((100vw - 56px)/5.2)}.tree{padding-top:70px}.orn .disc em{font-size:.6rem}}@media(prefers-reduced-motion:reduce){.orn,.orn.ball::before,.tree-star{animation:none}}@media(max-width:700px){
 .orn{--d:calc((100vw - 40px)/5.5)}
-.tree-row{gap:4px;margin-bottom:-2px}
-.tree-body{top:50px;bottom:50px;clip-path:polygon(50% 0,80% 38%,66% 38%,91% 68%,77% 68%,100% 100%,0 100%,23% 68%,9% 68%,34% 38%,20% 38%)}
 .orn .disc em{font-size:.44rem;line-height:1;padding:0;overflow-wrap:normal;white-space:normal;letter-spacing:-.01em}
 }
 
-/* ===== Brands hanging from pine garlands ===== */
-.hang{max-width:1100px;margin:34px auto 0}
-.rail{position:relative;display:flex;justify-content:center;gap:10px;padding-top:30px;margin-bottom:26px}
-.rail::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;border-radius:30px;background:radial-gradient(circle at 12px 8px,#d4283f 0 3.5px,transparent 4px) 0 0/46px 26px,radial-gradient(circle at 34px 18px,#f1c84a 0 3px,transparent 3.5px) 0 0/46px 26px,repeating-linear-gradient(100deg,#1f6e4c 0 14px,#2b8a60 14px 24px,#134a33 24px 36px);box-shadow:0 6px 12px -6px rgba(20,50,20,.5)}
-.rail::after{content:"";position:absolute;left:14px;right:14px;top:22px;height:8px;background:radial-gradient(circle,#ffd96b 0 2.5px,transparent 3px) 0 0/34px 8px;filter:drop-shadow(0 0 5px #ffcf4a);animation:twinkle 2.4s ease-in-out infinite alternate}
-.strand{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway 5.5s ease-in-out infinite;animation-delay:var(--sw,0s)}
-.strand .string{width:1.5px;height:var(--l);background:linear-gradient(#d4af5a,#f6dca0)}
-.hang .orn{animation:none;box-shadow:0 12px 18px -8px rgba(20,30,10,.55);transition:transform .35s}
-.strand:hover .orn{transform:scale(1.12) rotate(4deg)}
-@media(max-width:700px){.hang .orn{--d:calc((100vw - 64px)/4.3)}.rail{gap:6px;margin-bottom:18px}.strand .string{height:calc(var(--l)*.6)}}
-@media(prefers-reduced-motion:reduce){.strand,.rail::after{animation:none}}
-
 /* Logos fill the whole bauble; only a thin coloured rim shows (red, gold, green, wine, cream) */
 .orn.green{background:radial-gradient(circle at 30% 24%,#6fd09a 0,#2b8a60 34%,#1a6a47 64%,#0f4430)}
-.hang .orn{--d:112px}
 .hang .orn .disc{width:86%;box-shadow:inset 0 0 0 1.5px rgba(212,175,90,.8)}
 .hang .orn .disc img{width:94%;height:94%}
 .hang .orn .disc em{font-size:.95rem;line-height:1.05;font-weight:600;color:#7a1228;padding:0 6px}
 .trusted .head h2 em{background:linear-gradient(90deg,#b8891f,#d4283f,#1f6e4c,#b8891f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 7s linear infinite}
-@keyframes hue{to{background-position:300% 0}}
-@media(max-width:700px){.hang .orn{--d:calc((100vw - 56px)/4.1)}.hang .orn .disc em{font-size:.62rem;padding:0 3px}}
-@media(prefers-reduced-motion:reduce){.trusted .head h2 em{animation:none}}
-
-/* ===== Layered fir tree with logo baubles ===== */
-.xtree{position:relative;max-width:640px;margin:40px auto 0;padding-top:78px;display:flex;flex-direction:column;align-items:center}
-.xtree .orn{--d:96px;animation:sway 5.5s ease-in-out infinite;animation-delay:var(--sw,0s);transform-origin:top center}
-.xtree .tree-row{margin-bottom:-4px;z-index:2}
-.xt-star{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:84px;line-height:1;color:#f6cf55;text-shadow:0 0 24px rgba(255,205,80,.95),0 0 60px rgba(255,205,80,.55);animation:starpulse 2.6s ease-in-out infinite;z-index:5}
-.tier{position:relative;width:100%;padding:34px 0 30px;margin-top:-26px;display:flex;flex-direction:column;align-items:center;z-index:1}
-.tier::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 20% 30%,rgba(255,217,107,.85) 0 2px,transparent 3px) 0 0/46px 40px,radial-gradient(circle at 70% 70%,rgba(255,120,120,.85) 0 2px,transparent 3px) 0 0/58px 46px,repeating-linear-gradient(115deg,transparent 0 40px,rgba(246,220,160,.35) 40px 43px),linear-gradient(180deg,#2f9a6a,#1f6e4c 50%,#134a33)}
-.tier::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:28px;z-index:-1;background:radial-gradient(circle at 50% 0,#134a33 0 15px,transparent 16px) 0 0/30px 28px repeat-x;filter:drop-shadow(0 8px 6px rgba(20,40,20,.35))}
-.tier.t0{width:34%}.tier.t0::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
-.tier.t1{width:58%}.tier.t1::before{clip-path:polygon(32% 0,68% 0,100% 100%,0 100%)}
-.tier.t2{width:84%}.tier.t2::before{clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
-.tier.t3{width:100%}.tier.t3::before{clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
-.tier.t0::after{display:none}.tier.t0{padding-top:30px}
-.xt-trunk{width:70px;height:60px;margin-top:6px;position:relative;z-index:0;background:linear-gradient(90deg,#6b3a1d,#8a5530,#6b3a1d);border-radius:3px 3px 8px 8px}
-.xt-gifts{display:flex;gap:12px;align-items:flex-end;justify-content:center;margin-top:-40px;z-index:3}
-.xt-gifts i{display:block;position:relative;border-radius:6px;box-shadow:0 8px 12px -6px rgba(0,0,0,.4)}
-.xt-gifts i::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;margin-left:-8%;background:#f6dca0}
-.xt-gifts i::after{content:"";position:absolute;top:30%;left:0;right:0;height:16%;background:#f6dca0}
-.xt-gifts .xg1{width:64px;height:48px;background:linear-gradient(#d4283f,#8a1830)}
-.xt-gifts .xg2{width:50px;height:60px;background:linear-gradient(#f1d27a,#c9a03a)}
-.xt-gifts .xg3{width:58px;height:42px;background:linear-gradient(#2b8a60,#134a33)}
-.xt-gifts .xg4{width:46px;height:54px;background:linear-gradient(#fbf1da,#e0c98f)}
-@media(max-width:700px){.xtree{max-width:100%;padding-top:62px}.xtree .orn{--d:calc((100vw - 48px)/5.4)}.xt-star{font-size:62px}.tier{padding:24px 0 22px}.xt-gifts .xg1{width:50px;height:38px}.xt-gifts .xg2{width:40px;height:48px}.xt-gifts .xg3{width:46px;height:34px}.xt-gifts .xg4{width:36px;height:44px}}
-
-/* Tree in a gold arched window with a snowy ground */
-.xtree{max-width:760px;padding:96px 40px 34px;border:2px solid #d4af5a;border-radius:380px 380px 28px 28px;background:radial-gradient(60% 45% at 50% 28%,rgba(255,236,170,.65),transparent 70%),linear-gradient(180deg,rgba(255,250,235,.55),rgba(255,244,214,.2) 60%,#fff 100%);box-shadow:0 0 0 7px rgba(255,250,235,.7),0 0 0 8px rgba(212,175,90,.7),0 30px 50px -28px rgba(120,60,20,.45);overflow:hidden}
-.xtree::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30px;height:90px;border-radius:50% 50% 0 0;background:#fff;box-shadow:0 -6px 18px rgba(255,255,255,.9);z-index:0}
-.xtree .xt-star{top:22px}
-.xt-trunk,.xt-gifts{position:relative}.xt-gifts{z-index:3}
-@media(max-width:700px){.xtree{padding:78px 14px 30px;border-radius:200px 200px 22px 22px}.xtree .xt-star{top:16px}}
+@keyframes hue{to{background-position:300% 0}}@media(max-width:700px){.hang .orn .disc em{font-size:.62rem;padding:0 3px}}@media(prefers-reduced-motion:reduce){.trusted .head h2 em{animation:none}}
 
 /* ===== Drawn fir: soft green, gold outline (final tree) ===== */
 .fir{position:relative;margin:30px auto 0;max-width:100%;display:flex;justify-content:center}
@@ -811,16 +726,7 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .fir-gl{animation:twinkle 2.4s ease-in-out infinite alternate}
 .fir-star{position:absolute;left:0;right:0;top:-8px;text-align:center;font-size:56px;line-height:1;color:#e8b93a;text-shadow:0 0 22px rgba(255,205,80,.95),0 0 50px rgba(255,205,80,.5);animation:starpulse2 2.6s ease-in-out infinite}
 @keyframes starpulse2{50%{transform:scale(1.1)}}
-.fir-trunk{position:absolute;width:52px;height:46px;background:linear-gradient(90deg,#6b3a1d,#8a5530,#6b3a1d);border-radius:3px;z-index:0}
-.fir-gifts{position:absolute;left:0;right:0;display:flex;gap:10px;justify-content:center;align-items:flex-end;z-index:3}
-.fir-gifts i{display:block;position:relative;border-radius:5px;box-shadow:0 8px 12px -6px rgba(0,0,0,.4)}
-.fir-gifts i::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16%;margin-left:-8%;background:#f6dca0}
-.fir-gifts i::after{content:"";position:absolute;top:30%;left:0;right:0;height:16%;background:#f6dca0}
-.fir-gifts .xg1{width:50px;height:38px;background:linear-gradient(#d4283f,#8a1830)}
-.fir-gifts .xg2{width:40px;height:48px;background:linear-gradient(#f1d27a,#c9a03a)}
-.fir-gifts .xg3{width:46px;height:34px;background:linear-gradient(#2b8a60,#134a33)}
-.fir-gifts .xg4{width:36px;height:44px;background:linear-gradient(#fbf1da,#e0c98f)}
-@media(prefers-reduced-motion:reduce){.fir-in .orn,.fir-gl,.fir-star{animation:none}}
+.fir-trunk{position:absolute;width:52px;height:46px;background:linear-gradient(90deg,#6b3a1d,#8a5530,#6b3a1d);border-radius:3px;z-index:0}@media(prefers-reduced-motion:reduce){.fir-in .orn,.fir-gl,.fir-star{animation:none}}
 .fir-in .orn.gift{border-radius:9px;border:2px solid rgba(246,220,160,.9);animation:none}
 .fir-in .orn.gift .disc{border-radius:7px;width:68%;aspect-ratio:1}
 .fir-in .orn.gift .disc em{font-size:.5rem}
@@ -845,17 +751,7 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .fir-snow{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 4px rgba(255,255,255,.9);animation:firsnow linear infinite;z-index:5;pointer-events:none}
 @keyframes firsnow{to{transform:translate(24px,calc(100% + 900px));opacity:.2}}
 .fir-star{font-size:64px;top:-12px;animation:starspin 5s ease-in-out infinite;z-index:4}
-@keyframes starspin{0%,100%{transform:scale(1) rotate(-6deg)}50%{transform:scale(1.14) rotate(6deg)}}
-.fir-base{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:8px;z-index:3}
-.fir-base i{display:block;position:relative;border-radius:6px;box-shadow:0 10px 14px -6px rgba(0,0,0,.4)}
-.fir-base i::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:15%;margin-left:-7.5%;background:#f6dca0}
-.fir-base i::after{content:"";position:absolute;top:34%;left:0;right:0;height:15%;background:#f6dca0}
-.fir-base .b1{width:62px;height:46px;background:linear-gradient(#d4283f,#8a1830)}
-.fir-base .b2{width:48px;height:60px;background:linear-gradient(#2b8a60,#134a33)}
-.fir-base .b3{width:70px;height:52px;background:linear-gradient(#f1d27a,#c9a03a)}
-.fir-base .b4{width:50px;height:40px;background:linear-gradient(#8a1830,#4a0817)}
-.fir-base .b5{width:44px;height:56px;background:linear-gradient(#fbf1da,#e0c98f)}
-@media(prefers-reduced-motion:reduce){.fir-slot{opacity:1;transform:none;animation:none!important}.fir-bulb,.fir-snow,.fir-star,.fir-slot .orn::after{animation:none}}
+@keyframes starspin{0%,100%{transform:scale(1) rotate(-6deg)}50%{transform:scale(1.14) rotate(6deg)}}@media(prefers-reduced-motion:reduce){.fir-slot{opacity:1;transform:none;animation:none!important}.fir-bulb,.fir-snow,.fir-star,.fir-slot .orn::after{animation:none}}
 
 /* stepped fir tiers (soft green glow behind the baubles) + trunk */
 .fir-tier{position:absolute;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(74,170,120,.38),rgba(31,110,76,.55));filter:blur(3px);pointer-events:none}
@@ -872,6 +768,5 @@ html[data-look="3"] .trusted .no{color:#a8761c}
 .fir-slot .orn{transition:box-shadow 1.2s}
 button.fir-star{background:none;border:0;padding:0;cursor:pointer;left:50%;right:auto;width:80px;margin-left:-40px;filter:grayscale(.7) brightness(.9);transition:filter .6s}
 .fir.lit button.fir-star{filter:none}
-button.fir-star:focus-visible{outline:2px solid #c9a03a;border-radius:50%}
-@media(prefers-reduced-motion:reduce){.fir.lit .fir-bulb{animation:none}}
+button.fir-star:focus-visible{outline:2px solid #c9a03a;border-radius:50%}@media(prefers-reduced-motion:reduce){.fir.lit .fir-bulb{animation:none}}
 .fir-hint{text-align:center;font:italic .9rem var(--serif);color:#a07a1c;margin:6px 0 0}
