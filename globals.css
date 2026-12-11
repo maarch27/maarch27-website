@@ -415,8 +415,6 @@ body{background:#fff9ec}
 @keyframes glit{0%,100%{opacity:.15}50%{opacity:1}}
 
 /* falling snow and gold dust */
-.snow{position:fixed;inset:0;pointer-events:none;z-index:26;overflow:hidden}
-.snow i{position:absolute;top:-14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffdf6,#f1dca2);box-shadow:0 0 8px 1px rgba(255,236,170,.7);animation:snowfall linear infinite}
 @keyframes snowfall{to{transform:translate3d(var(--x,0),108vh,0)}}
 
 /* red header with a string of lights */
@@ -516,7 +514,7 @@ body{background:#fff9ec}
 .bk-star{font-size:1.6rem;color:var(--gold-l)}
 .bk-done .btn{margin-top:10px}
 .bk-ics{margin-top:12px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;color:var(--gold-l)}
-.bk-alt{text-align:center;margin:34px auto 0;color:var(--bur-l)}.bk-alt a{text-decoration:underline;color:var(--bur)}@media(max-width:960px){.bk{grid-template-columns:1fr}.bk-side{position:static}}@media(max-width:560px){.bk-cal,.bk-side{padding:20px 16px}.bk-grid{gap:4px}.bk-d{min-height:42px;border-radius:12px}.bk-d b{font-size:1rem}.bk-d i{font-size:.46rem;letter-spacing:.02em}.bk-steps{font-size:.62rem;letter-spacing:.08em}.xm-cta{padding:22px}}@media(prefers-reduced-motion:reduce){.snow{display:none}.lights i{animation:none}.glitter::before,.glitter::after{animation:none;opacity:.5}}@media(max-width:560px){.xm-grid{grid-template-columns:1fr 1fr;gap:12px}.xm-grid .tile::after{right:12px;width:20px;height:44px}.rtitle{font-size:1.1rem}}
+.bk-alt{text-align:center;margin:34px auto 0;color:var(--bur-l)}.bk-alt a{text-decoration:underline;color:var(--bur)}@media(max-width:960px){.bk{grid-template-columns:1fr}.bk-side{position:static}}@media(max-width:560px){.bk-cal,.bk-side{padding:20px 16px}.bk-grid{gap:4px}.bk-d{min-height:42px;border-radius:12px}.bk-d b{font-size:1rem}.bk-d i{font-size:.46rem;letter-spacing:.02em}.bk-steps{font-size:.62rem;letter-spacing:.08em}.xm-cta{padding:22px}}@media(prefers-reduced-motion:reduce){.lights i{animation:none}.glitter::before,.glitter::after{animation:none;opacity:.5}}@media(max-width:560px){.xm-grid{grid-template-columns:1fr 1fr;gap:12px}.xm-grid .tile::after{right:12px;width:20px;height:44px}.rtitle{font-size:1.1rem}}
 
 /* =====================================================================
    LOOK: black cherry and gold (set by data-look="3" in app/layout.tsx)
@@ -770,3 +768,5 @@ button.fir-star{background:none;border:0;padding:0;cursor:pointer;left:50%;right
 .fir.lit button.fir-star{filter:none}
 button.fir-star:focus-visible{outline:2px solid #c9a03a;border-radius:50%}@media(prefers-reduced-motion:reduce){.fir.lit .fir-bulb{animation:none}}
 .fir-hint{text-align:center;font:italic .9rem var(--serif);color:#a07a1c;margin:6px 0 0}
+
+.frame .vid{width:min(400px,92vw);height:min(640px,70vh);border-radius:14px;background:#2a0f12 center/cover;overflow:hidden}.frame .vid iframe{width:100%;height:100%;background:transparent}.frame .watch{order:-1;background:linear-gradient(135deg,#e8c77a,#b8893a);color:#3a0f14;border:0;padding:13px 26px;border-radius:99px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}

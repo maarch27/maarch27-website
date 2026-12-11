@@ -11,6 +11,8 @@ const social = [
   { name: "TikTok", icon: "tt", url: "https://www.tiktok.com/@maarch_27" },
   { name: "YouTube", icon: "yt", url: "https://youtube.com/@maarch_27" },
   { name: "Pinterest", icon: "pin", url: "https://pin.it/3zNEyUu4A" },
+  { name: "Linktree", icon: "link", url: "https://linktr.ee/maarch_27" },
+  { name: "Behind the scenes", icon: "ig", url: "https://www.instagram.com/maarch_in_france/" },
   { name: "Email", icon: "mail", url: `mailto:${email}` },
 ];
 const franceIG = "https://www.instagram.com/maarch_in_france/";
@@ -49,6 +51,10 @@ const igRank = (id: string) => { let n = 0; for (let i = 0; i < 11; i++) n = n *
 const newest = (a: { id: string }, b: { id: string }) => igRank(b.id) - igRank(a.id);
 
 const reels: Reel[] = [
+  // New this week
+  { id: "DgvTzSVhzQ3", title: "Aivela smart ring: wellness glow up", cat: "Tech", tag: "Smart ring", xmas: true },
+  { id: "DM559XXoFOX", title: "Waterproof glow lipstick", cat: "Beauty", tag: "Lipstick" },
+  { id: "DOoubEPiIfV", title: "New beginnings in Paris", cat: "Lifestyle", tag: "1.5M views" },
   // Beauty
   { id: "DfOxsGrxWi8", title: "Advent calendar sneak peek", cat: "Beauty", tag: "Christmas", xmas: true },
   { id: "DgnhnTNoZsf", title: "Finale awards beauty box", cat: "Beauty", tag: "Christmas", xmas: true },
@@ -139,7 +145,7 @@ const brands: [string, string][] = [
   ["Shein", "shein"], ["Pepper Mayo", "pepper-mayo"], ["Italo Jewelry", "italo-jewelry"], ["JW Pei", "jw-pei"], ["Von Dutch", "von-dutch"], ["Bob and Brad", "bob-and-brad"],
   ["Totwoo", "totwoo"], ["Pascal", "pascal"], ["Doogee", "doogee"], ["Blackview", "blackview"], ["Perfect Corset", "perfect-corset"],
 ];
-const wordBrands = ["StyleKorean", "StyleWe", "Franco Sarto", "Dossier", "AUPEN", "Tribit", "Pixelpure", "Aulumu", "CalBye", "YesStyle", "Glow Recipe"];
+const wordBrands = ["StyleKorean", "StyleWe", "Franco Sarto", "Dossier", "AUPEN", "Tribit", "Pixelpure", "Aulumu", "CalBye", "YesStyle", "Glow Recipe", "Aivela", "Kiko Milano", "Opershyne"];
 const tickerA = brands.slice(0, 12).map((b) => b[0]);
 const tickerB = brands.slice(12).map((b) => b[0]);
 const shapeCycle = ["scallop", "squircle", "arch", "blob"] as const;
@@ -232,6 +238,7 @@ function Icon({ name }: { name: string }) {
   if (name === "tt") return <svg {...q}><path d="M14 3v11.2a3.7 3.7 0 1 1-3.7-3.7" /><path d="M14 3c.4 2.6 2 4.3 4.8 4.6" /></svg>;
   if (name === "yt") return <svg {...q}><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" /></svg>;
   if (name === "pin") return <svg {...q}><circle cx="12" cy="12" r="9.2" /><path d="M10.6 17.5l1.7-7M9.8 13.2c-.6-2.6 1.1-4.4 3-4.4 1.6 0 2.7 1.1 2.7 2.6 0 2-1.2 3.4-2.6 3.4-.8 0-1.4-.6-1.2-1.3" /></svg>;
+  if (name === "link") return <svg {...q}><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>;
   return <svg {...q}><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M3.5 7l8.5 6.2L20.5 7" /></svg>;
 }
 
@@ -275,7 +282,7 @@ function StickyCta() {
 /* Brands as baubles arranged in a tree shape (no drawn tree): logos fill the baubles, bottom rows are gift boxes,
    twinkling lights hang between rows, snow falls, the star glows. Designed at 390px wide, scaled to fit. */
 const FIR_W = 390, FIR_D = 70, FIR_RH = 58, FIR_TOP = 70;
-const FIR_PLAN = [1, 2, 3, 2, 3, 4, 3, 4, 5, 4, 3]; // three stepped tiers like a fir, then gift boxes under it
+const FIR_PLAN = [1, 2, 3, 2, 3, 4, 3, 4, 5, 4, 3, 3]; // three stepped tiers like a fir, then gift boxes under it
 const FIR_TREE_ROWS = 9, FIR_TRUNK = 46;
 const FIR_TIERS: [number, number][] = [[0, 3], [3, 6], [6, 9]];
 const firY = (ri: number) => FIR_TOP + ri * FIR_RH + (ri >= FIR_TREE_ROWS ? FIR_TRUNK : 0);
@@ -355,19 +362,6 @@ function Sparkles() {
     return () => window.removeEventListener("mousemove", move);
   }, []);
   return null;
-}
-
-function Snow() {
-  const [flakes, setFlakes] = useState<{ l: number; s: number; d: number; t: number; o: number; x: number }[]>([]);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const n = window.innerWidth < 700 ? 18 : 34;
-    setFlakes(Array.from({ length: n }, () => ({ l: Math.random() * 100, s: 3 + Math.random() * 5, d: 11 + Math.random() * 14, t: -Math.random() * 20, o: 0.45 + Math.random() * 0.45, x: (Math.random() - 0.5) * 80 })));
-  }, []);
-  return <div className="snow" aria-hidden="true">{flakes.map((f, i) => <i key={i} style={{ left: `${f.l}%`, width: f.s, height: f.s, opacity: f.o, animationDuration: `${f.d}s`, animationDelay: `${f.t}s`, ["--x" as string]: `${f.x}px` }} />)}</div>;
-}
-function Lights() {
-  return <div className="lights" aria-hidden="true">{Array.from({ length: 30 }, (_, i) => <i key={i} style={{ animationDelay: `${(i % 7) * 0.35}s` }} />)}</div>;
 }
 
 /* ---------------------------------------------------------------------
@@ -557,9 +551,15 @@ function Advent({ items, onPlay }: { items: Reel[]; onPlay: (r: Reel) => void })
         const r = reelFor(d);
         if (d === 24 || d === 31) return <a key={d} role="listitem" className="door gold-door" href="#book"><i className="gift" aria-hidden="true">{d === 24 ? "🎁" : "🥂"}</i><b>{d}</b><small>{d === 24 ? "Book a call" : "Happy New Year"}</small></a>;
         if (r && (isOpen || PEEK_DOORS.includes(d))) return (
-          <button key={d} role="listitem" className={`door photo${isOpen ? "" : " peek"}`} onClick={() => isOpen && onPlay(r)} aria-label={isOpen ? `Day ${d}: ${r.title}` : `Door ${d} opens soon`}>
-            <ReelCover r={r} /><b>{d}</b>{isOpen && <span className="play" aria-hidden="true">▶</span>}
-          </button>
+          isOpen ? (
+            <a key={d} role="listitem" className="door photo" href={igUrl(r)} target="_blank" rel="noreferrer" onClick={(e) => { e.preventDefault(); onPlay(r); }} aria-label={`Day ${d}: ${r.title}`}>
+              <ReelCover r={r} /><b>{d}</b><span className="play" aria-hidden="true">▶</span>
+            </a>
+          ) : (
+            <div key={d} role="listitem" className="door photo peek" aria-label={`Door ${d} opens soon`}>
+              <ReelCover r={r} /><b>{d}</b>
+            </div>
+          )
         );
         return (
           <div key={d} role="listitem" className={`door${d >= 25 ? " ny" : ""}`}><b>{d}</b><i aria-hidden="true">✦</i></div>
@@ -697,12 +697,10 @@ export default function Home() {
       <div className="glitter" aria-hidden="true" />
       <Sparkles />
       <StickyCta />
-      <Snow />
       <header className="top">
         <a href="#home" className="logo">Maarch<span className="gold sub">27</span></a>
         <nav aria-label="Main"><a href="#home">Calendar</a><a href="#about">About</a><a href="#worlds">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
         <a className="pill" href="#book">Book a call</a>
-        <Lights />
       </header>
 
       <div className="prog" aria-hidden="true" />
@@ -715,7 +713,7 @@ export default function Home() {
             <p className="eyebrow">UGC creator · Christmas 2026</p>
             <h2>31 days of <em className="gold">Maarch.</em></h2>
             <p className="lede">Open a door and watch a real campaign. Beauty, gifts, fashion and cozy days, made for your Christmas and New Year launch.</p>
-            <p className="xm-facts"><b>150K</b> followers <span>·</span> <b>500+</b> brands <span>·</span> limited spots</p>
+            <p className="xm-facts"><b>150K</b> followers <span>·</span> <b>500+</b> brands <span>·</span> <b>1.5M</b> top reel <span>·</span> limited spots</p>
             <div className="actions"><a className="btn gold-btn" href="#book">Open door 24 · Book a call</a><a className="btn line" href="#worlds">See my work</a></div>
           </div>
         </div>
@@ -892,8 +890,10 @@ export default function Home() {
       {reel && (
         <div className="modal" role="dialog" aria-modal="true" aria-label={reel.title} onClick={() => setReel(null)}>
           <div className="frame" onClick={(e) => e.stopPropagation()}>
-            <iframe src={`${igUrl(reel)}embed`} title={reel.title} allowFullScreen />
-            <a href={igUrl(reel)} target="_blank" rel="noreferrer">Open on Instagram</a>
+            <a className="watch" href={igUrl(reel)} target="_blank" rel="noreferrer">▶ Watch on Instagram</a>
+            <div className="vid" style={{ backgroundImage: `url(${P(coverOf(reel))})` }}>
+              <iframe src={`${igUrl(reel)}embed`} title={reel.title} allowFullScreen loading="eager" />
+            </div>
           </div>
           <button className="x" aria-label="Close" onClick={() => setReel(null)}>×</button>
         </div>
